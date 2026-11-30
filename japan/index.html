@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ECF0ED">
+<meta property="og:type" content="article">
+<meta property="og:title" content="三种日本｜东京 · 京都 · 大阪十二天">
+<meta property="og:description" content="路线、住处、交通，和重来一次会换的做法。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E192D'/%3E%3Cpath d='M9 6c0 9 14 11 14 20' fill='none' stroke='%23EDBB74' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='6' r='3' fill='%23EDBB74'/%3E%3Ccircle cx='23' cy='26' r='3' fill='%23DDB779'/%3E%3C/svg%3E">
+<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>三种日本｜东京 · 京都 · 大阪十二天</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="东京、京都、大阪十二天：路线、住处、交通，和重来一次会换的做法。">
+<style>
+/* Layout: one thread runs down the page through three cities. The ground changes like the hours of a day:
+   pale morning, indigo night (東京), dawn (新幹線), fresh green (京都), dusk (the taxi), wine-dark evening (大阪), morning again. */
+:root{
+  /* grounds */
+  --haku:#ECF0ED; --ai:#0E192D; --ai-2:#16243D; --wakaba:#EDF2E2; --budo:#1D1320; --budo-2:#2B1C2E; --paper:#F6F0E4;
+  /* inks */
+  --sumi:#16202B; --sumi-2:#47535E; --sumi-3:#77828B; --yuki:#EDF1F7; --yuki-2:#A6B3C7; --kinu:#F4EBDD; --kinu-2:#BBA9A8;
+  /* one accent per place, plus the keys used on pale ground */
+  --akari:#EDBB74; --sora:#4F8FCE; --shu:#CC482C; --koke:#3E6A3C; --kin:#DDB779; --ginza:#F39700; --thread:#2C4E8D;
+  --key-tokyo:#1B2E55; --key-kyoto:#5E8C4E; --key-osaka:#6B3058;
+  /* type: Mincho and Song for display, Futura for Latin labels and figures, system Hei for reading */
+  --mincho:"Hiragino Mincho ProN","Songti SC","Yu Mincho","YuMincho","Source Han Serif SC","Noto Serif CJK SC","STSong","SimSun",serif;
+  --song:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong","SimSun","Hiragino Mincho ProN",serif;
+  --hei:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif;
+  --futura:"Futura","Futura PT","Century Gothic","Avenir Next","Trebuchet MS","PingFang SC","Microsoft YaHei",sans-serif;
+  --ease:cubic-bezier(.16,.8,.2,1);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;background:var(--haku);color:var(--sumi);font:400 16px/1.85 var(--hei);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+main{position:relative;display:block;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,dt,figure,blockquote{margin:0;padding:0;font-weight:400}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:8px}
+i,em{font-style:normal}
+small{font-size:inherit}
+p,li,dd{overflow-wrap:break-word;line-break:strict}
+.band{position:relative;--mute:var(--sumi-2);--line:rgba(22,32,43,.13)}
+.w{position:relative;z-index:2;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin-inline:auto;padding-inline:clamp(12px,4.6vw,64px)}
+.k{display:block;width:0;height:0;pointer-events:none}
+.k--abs{position:absolute;left:0}
+.eyebrow{font:500 11.5px/1.5 var(--futura);letter-spacing:.3em;color:var(--mute)}
+.eyebrow [lang="ja"]{font-family:var(--mincho);font-size:13px;letter-spacing:.22em}
+.latin{font:500 .8em/1.3 var(--futura);letter-spacing:.2em;text-transform:uppercase}
+
+/* ---------- the thread ---------- */
+.thread{position:absolute;left:0;top:0;width:100%;height:0;z-index:1;pointer-events:none;overflow:visible;visibility:hidden}
+.js .thread{visibility:visible}
+#t-nodes circle{opacity:.4;transform-box:fill-box;transform-origin:center;transform:scale(.55);transition:transform .7s var(--ease),opacity .7s}
+#t-nodes circle.is-on{opacity:1;transform:scale(1)}
+
+/* ---------- dock ---------- */
+.dock{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);display:flex;align-items:center;padding:5px;border-radius:999px;max-width:calc(100vw - 24px);
+  --dock-bg:rgba(250,252,251,.66);--dock-fg:var(--sumi);--dock-line:rgba(22,32,43,.1);--dock-on:rgba(22,32,43,.09);
+  background:var(--dock-bg);color:var(--dock-fg);border:1px solid var(--dock-line);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  box-shadow:0 12px 32px -14px rgba(8,14,28,.38);
+  transition:transform .7s var(--ease),background-color .5s,color .5s,border-color .5s}
+.dock[data-tone="dark"]{--dock-bg:rgba(26,36,58,.52);--dock-fg:var(--yuki);--dock-line:rgba(255,255,255,.16);--dock-on:rgba(255,255,255,.17)}
+.dock[data-hidden]{transform:translate(-50%,calc(-100% - 60px));box-shadow:none}
+.dock a{position:relative;z-index:1;padding:7px clamp(9px,2.6vw,16px);border-radius:999px;font:400 14.5px/1.25 var(--song);letter-spacing:.12em;white-space:nowrap}
+.dock a[lang="ja"]{font-family:var(--mincho)}
+.dock__pill{position:absolute;z-index:0;left:0;top:5px;bottom:5px;width:0;border-radius:999px;background:var(--dock-on);transition:transform .55s cubic-bezier(.3,1.25,.5,1),width .55s cubic-bezier(.3,1.25,.5,1),background-color .5s}
+
+/* ---------- hero: the route written as a stair of three names ---------- */
+.hero{background:var(--haku);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-block:calc(env(safe-area-inset-top,0px) + clamp(26px,4.6vh,52px)) clamp(18px,3vh,34px)}
+.hero__in{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(14px,5vw,90px);row-gap:clamp(22px,4.4vh,50px);align-items:start}
+.hero__meta{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;font:500 11.5px/1.2 var(--futura);letter-spacing:.3em;color:var(--sumi-2)}
+.mast{grid-column:2;grid-row:2/span 2;justify-self:end;-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl}
+.mast h1{font:400 clamp(58px,9.4vw,136px)/1 var(--song);letter-spacing:.09em;white-space:nowrap}
+.mast p{margin-block-start:clamp(8px,1.5vw,22px);padding-inline-start:.5em;font:400 clamp(12px,1.1vw,14px)/1 var(--song);letter-spacing:.42em;color:var(--sumi-2);white-space:nowrap}
+.route{grid-column:1;grid-row:2;display:grid;row-gap:clamp(10px,1.9vh,20px);padding-top:clamp(0px,1vh,10px)}
+.stop,.hop{margin-left:var(--off);max-width:calc(100% - var(--off))}
+.stop--tokyo{--off:56%;--key:var(--key-tokyo)}
+.stop--kyoto{--off:29%;--key:var(--key-kyoto)}
+.stop--osaka{--off:1%;--key:var(--key-osaka)}
+.hop--a{--off:47%}
+.hop--b{--off:20%}
+.stop a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(10px,1.3vw,18px);align-items:start;border-radius:10px}
+.stop .dot{display:block;width:13px;height:13px;border-radius:50%;background:var(--key);margin-top:calc(clamp(34px,5.2vw,68px) * .53 - 6.5px);box-shadow:0 0 0 5px rgba(22,32,43,.07)}
+.stop__txt{display:block;min-width:0}
+.stop__name{display:block;font:400 clamp(34px,5.2vw,68px)/1.06 var(--mincho);letter-spacing:.06em;transition:transform .6s var(--ease)}
+.stop a:hover .stop__name{transform:translateX(6px)}
+.stop__meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15em .9em;margin-top:.55em}
+.stop__days{font:400 15px/1 var(--song)}
+.stop__days b{font:500 21px/1 var(--futura);margin-right:.2em}
+.stop__what{font:400 16px/1.2 var(--song);letter-spacing:.16em;color:var(--key)}
+.stop__where{display:block;margin-top:.5em;font-size:13px;line-height:1.6;color:var(--sumi-2)}
+.hop{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .7em;font-size:12.5px;line-height:1.5;color:var(--sumi-2)}
+.hop b{font:400 14px/1.4 var(--song);letter-spacing:.16em;color:var(--sumi)}
+.hero__lede{grid-column:1;grid-row:3;position:relative;margin-left:34%;max-width:31em}
+.hero__lede p{font-size:clamp(15px,1.25vw,17px);line-height:1.95;color:var(--sumi-2);text-wrap:pretty}
+.hero__lede .hero__by{margin-top:14px;font:400 14px/1.4 var(--song);letter-spacing:.3em;color:var(--sumi)}
+.hero__lede .k{position:absolute;top:-12px;left:0}
+
+/* ---------- at a glance ---------- */
+.glance{background:var(--haku);padding-block:clamp(14px,2.6vh,30px) clamp(48px,8vh,96px)}
+.days{display:flex;align-items:flex-start}
+.days__g{flex:var(--n) 1 0;min-width:0}
+.days__cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(2px,.45vw,6px)}
+.days__cells li{height:clamp(38px,5.4vw,58px);border-radius:4px;background:var(--c);color:var(--ct);display:flex;align-items:flex-end;padding:0 0 6px 7px;font:500 11px/1 var(--futura);font-variant-numeric:tabular-nums}
+.days__g--tokyo{--c:var(--key-tokyo);--ct:#B9C6DC}
+.days__g--kyoto{--c:var(--key-kyoto);--ct:#EAF3DF}
+.days__g--osaka{--c:var(--key-osaka);--ct:#EBD3B0}
+.days__cap{margin-top:10px;display:flex;flex-wrap:wrap;gap:.1em .6em;align-items:baseline;font-size:13px;line-height:1.3;color:var(--sumi-2)}
+.days__cap b{font:400 17px/1 var(--mincho);color:var(--sumi);letter-spacing:.08em}
+.days__hop{flex:0 0 clamp(22px,3.6vw,48px);height:clamp(38px,5.4vw,58px);display:grid;place-items:center;-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;font:400 10.5px/1 var(--song);letter-spacing:.14em;color:var(--sumi-2)}
+.notes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.6vw,56px);margin-top:clamp(36px,6vh,64px)}
+.notes3 dt{font:400 21px/1.2 var(--song);letter-spacing:.2em;margin-bottom:10px}
+.notes3 dd{font-size:15px;line-height:1.9;color:var(--sumi-2)}
+
+/* ---------- colour seams between grounds ---------- */
+.tail{overflow:hidden}
+.tail--night{height:34vh;background:linear-gradient(180deg,var(--haku) 0%,#C4D2E4 26%,#7088B5 52%,#2B3F6C 76%,var(--ai) 100%)}
+.tail--dusk{height:84vh;background:linear-gradient(180deg,var(--wakaba) 0%,#F3E8C6 14%,#F5CD9A 32%,#EFA07E 48%,#CC6B7C 63%,#80456F 77%,#3B2241 90%,var(--budo) 100%)}
+.tail--morning{height:46vh;background:linear-gradient(180deg,var(--budo) 0%,#2C2548 24%,#50639A 50%,#AFC4DC 74%,var(--haku) 100%)}
+.sun{position:absolute;left:62%;top:7%;width:clamp(110px,17vw,210px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#FFE9BE 0%,#FCC07C 46%,#F2906A 100%);box-shadow:0 0 90px 34px rgba(252,192,124,.34);will-change:transform}
+
+/* ---------- city chapters ---------- */
+.city{padding-block:clamp(64px,11vh,132px) clamp(72px,12vh,148px)}
+.city--tokyo{background:var(--ai);color:var(--yuki);--mute:var(--yuki-2);--line:rgba(237,241,247,.14);--acc:var(--akari)}
+.city--kyoto{background:var(--wakaba);color:var(--sumi);--acc:var(--shu)}
+.city--osaka{background:var(--budo);color:var(--kinu);--mute:var(--kinu-2);--line:rgba(244,235,221,.15);--acc:var(--kin)}
+.chap{position:relative;display:grid;row-gap:clamp(14px,2.4vh,24px);margin-bottom:clamp(26px,5vh,54px)}
+.chap .k{position:absolute;top:52%;left:0}
+.chap__no{font:500 12px/1 var(--futura);letter-spacing:.34em;color:var(--mute)}
+.chap__name{font:400 clamp(96px,17.5vw,240px)/.98 var(--mincho);letter-spacing:.03em;margin-left:-.05em}
+.chap__tag{font:400 clamp(19px,2.3vw,30px)/1.3 var(--song);letter-spacing:.34em;color:var(--acc)}
+.chap--r{justify-items:end;text-align:right}
+.chap--r .chap__name{margin-left:0;margin-right:-.04em}
+.chap--r .chap__tag{margin-right:-.34em}
+.lead{font:400 clamp(19px,2.05vw,26px)/1.85 var(--song);max-width:29em;text-wrap:pretty}
+.chap--r + .lead{margin-left:auto}
+.stay,.tip{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(14px,2vw,24px);align-items:start}
+.stay{margin-top:clamp(34px,6vh,64px)}
+.mark{width:42px;height:42px;border-radius:50%;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font:400 18px/1 var(--song)}
+.stay h3{font:400 clamp(21px,2.2vw,28px)/1.3 var(--song)}
+.stay h3 small{display:block;margin-top:6px;font:400 13px/1.5 var(--hei);letter-spacing:.08em;color:var(--mute)}
+.stay p,.tip p{margin-top:12px;max-width:38em;font-size:15.5px;color:var(--mute)}
+.tip{margin-top:clamp(36px,6vh,64px);padding-top:clamp(22px,3.4vh,32px);border-top:1px solid var(--line)}
+.tip p{margin-top:6px}
+
+/* Tokyo: the Ginza Line */
+.gline{margin-top:clamp(30px,5vh,48px)}
+.gline__track{position:relative;height:124px;margin-inline:clamp(26px,4vw,48px)}
+.gline__track::before{content:"";position:absolute;left:0;right:0;top:50px;height:4px;border-radius:2px;background:var(--ginza)}
+.st{position:absolute;left:calc(var(--i) * 12.5%);top:52px;width:0;height:0}
+.st i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--ai);border:2.5px solid var(--ginza)}
+.st b,.st em{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap}
+.st b{top:16px;font:400 12px/1.2 var(--mincho);letter-spacing:.06em;color:var(--mute)}
+.st em{top:40px;font:400 12.5px/1.2 var(--hei);color:var(--yuki)}
+.st--key i{left:-8px;top:-8px;width:16px;height:16px;background:var(--yuki)}
+.st--key b,.st--home b{top:17px;font-size:15px;color:var(--yuki)}
+.st--home i{left:-8px;top:-8px;width:16px;height:16px;background:var(--akari);border-color:var(--ai);box-shadow:0 0 0 2.5px var(--akari)}
+.st--home em{color:var(--akari)}
+.span{position:absolute;top:0;height:32px;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;display:grid;justify-items:center;align-items:start}
+.span span{transform:translateY(-55%);background:var(--ai);padding:0 10px;font:500 12px/1 var(--futura);letter-spacing:.14em;color:var(--yuki)}
+.span--a{left:0;right:calc(25% + 12px)}
+.span--b{left:calc(75% + 12px);right:0}
+.gline figcaption,.kmap figcaption,.umeda figcaption{margin-top:14px;font-size:13px;line-height:1.75;color:var(--mute)}
+
+/* Tokyo: the two places */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:clamp(40px,7vh,80px)}
+.spot{display:grid;grid-template-rows:auto 1fr;background:var(--ai-2);border:1px solid rgba(237,241,247,.08);border-radius:22px;overflow:hidden}
+.spot__art{position:relative;aspect-ratio:5/4;max-width:100%;background:radial-gradient(120% 95% at 50% 38%,#1E3053 0%,var(--ai-2) 72%)}
+.spot__art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.spot__body{padding:clamp(20px,2.6vw,32px)}
+.spot h3{display:flex;align-items:baseline;gap:.5em;font:400 clamp(30px,3.4vw,44px)/1.1 var(--mincho);letter-spacing:.06em}
+.spot h3 small{font:400 14px/1 var(--hei);letter-spacing:.14em;color:var(--mute)}
+.spot p{margin-top:14px;font-size:15.5px;color:var(--mute)}
+.facts{display:grid;gap:6px;margin-top:14px;font-size:14px;line-height:1.75}
+.facts div{display:grid;grid-template-columns:4.2em minmax(0,1fr);column-gap:10px}
+.facts dt{font:400 13px/1.95 var(--song);letter-spacing:.2em;color:var(--acc)}
+.facts dd{color:var(--mute)}
+.facade{position:absolute;inset:15% 8% 15% 8%;display:flex;align-items:flex-end;gap:clamp(4px,.8vw,8px)}
+.facade::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-1px;height:1px;background:rgba(237,187,116,.55)}
+.facade__st{position:absolute;left:8%;bottom:5.5%;font:400 11px/1 var(--mincho);letter-spacing:.5em;color:var(--mute)}
+.bld{flex:var(--w) 1 0;height:var(--h);min-width:0;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:clamp(2px,.4vw,4px);padding:clamp(4px,.7vw,7px) clamp(3px,.6vw,6px) 0;border:1px solid rgba(237,187,116,.4);border-bottom:0}
+.bld i{display:block;background:rgba(237,187,116,.09);border-radius:1px}
+.bld i.lit{background:rgba(237,187,116,.72)}
+.bld i.shop{background:rgba(255,226,170,.95)}
+
+/* ---------- Tokyo → Kyoto: the carriage ---------- */
+.seam--dawn{height:250vh;background:linear-gradient(180deg,var(--ai) 0%,#1C2A52 12%,#454781 27%,#9E7399 42%,#EBAA93 55%,#F6D7BE 66%,#DCE9F1 80%,var(--wakaba) 100%)}
+.ride{position:sticky;top:0;z-index:2;height:100vh;display:grid;align-content:center}
+@supports (height:100svh){.seam--dawn{height:250svh}.ride{height:100svh}}
+.car{max-width:980px;margin-inline:auto;display:grid;row-gap:clamp(12px,2vh,22px);padding:clamp(16px,2.4vw,30px);border-radius:clamp(18px,2.4vw,30px);background:var(--haku);color:var(--sumi);box-shadow:0 50px 90px -40px rgba(6,10,24,.62),inset 0 1px 0 rgba(255,255,255,.7)}
+.car__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px}
+.car__head h2{font:400 clamp(26px,3.4vw,42px)/1.2 var(--song);letter-spacing:.06em}
+.window{position:relative;width:100%;aspect-ratio:21/9;max-width:100%;max-height:46vh;border-radius:clamp(16px,2.6vw,34px);overflow:hidden;background:#BFD6EA}
+.window canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.window::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 clamp(5px,.7vw,9px) #D6DCD8,inset 0 0 0 calc(clamp(5px,.7vw,9px) + 1px) rgba(22,32,43,.22),inset 0 16px 30px -8px rgba(22,32,43,.34)}
+.window__seat{position:absolute;z-index:1;right:clamp(14px,2vw,26px);bottom:clamp(14px,2vw,24px);display:flex;align-items:center;gap:6px;padding:5px 11px 5px 6px;border-radius:999px;background:rgba(250,252,251,.88);font:400 12px/1 var(--hei);letter-spacing:.1em;color:var(--sumi)}
+.window__seat b{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--sora);color:#fff;font:500 11px/1 var(--futura)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+.steps li{padding-top:10px;border-top:2px solid rgba(22,32,43,.13);color:var(--sumi-2);transition:color .5s,border-color .5s}
+.steps li.on{color:var(--sumi);border-top-color:var(--sora)}
+.steps b{display:block;font:400 17px/1.45 var(--song);color:var(--sumi)}
+.steps li > span{display:block;margin-top:2px;font-size:13.5px;line-height:1.7}
+.steps li > .seats{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:9px;font:500 10.5px/1 var(--futura)}
+.seats i{display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:rgba(22,32,43,.08);color:var(--sumi-2)}
+.seats i.gap{width:12px;background:none}
+.seats i.e{background:var(--sora);color:#fff}
+.seats em{margin-left:8px;font:400 12px/1.6 var(--hei);color:var(--sumi-2);white-space:nowrap}
+.car__note{font-size:13px;line-height:1.7;color:var(--sumi-2)}
+.car__note b{font:400 13px/1 var(--song);letter-spacing:.2em;color:var(--sumi);margin-right:.8em}
+
+/* ---------- Kyoto ---------- */
+.kyo{display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:start;margin-top:clamp(36px,6vh,72px)}
+.kmap{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px)}
+.kmap svg{display:block;width:100%;height:auto;max-height:calc(100vh - 170px)}
+.kmap text{font-family:var(--hei);fill:var(--sumi)}
+.kmap .ring{fill:none;stroke:rgba(22,32,43,.2);stroke-dasharray:2 5}
+.kmap .ringlab{font:500 9.5px var(--futura);letter-spacing:.14em;fill:var(--sumi-3)}
+.kmap .river{fill:none;stroke:#A3C0CD;stroke-width:3;stroke-linecap:round}
+.kmap .rlab{font-size:10px;letter-spacing:.2em;fill:#6E93A6}
+.kmap .spoke{stroke:rgba(22,32,43,.3);stroke-width:1;transition:stroke .4s,stroke-width .4s}
+.kmap .halo{fill:rgba(204,72,44,.14);transform-box:fill-box;transform-origin:center;transition:transform .5s var(--ease)}
+.kmap .core{fill:var(--shu)}
+.kmap .pt text{font-size:13px}
+.kmap .pt .d{font:500 10.5px var(--futura);letter-spacing:.08em;fill:var(--sumi-2)}
+.kmap .pt.is-on .halo{transform:scale(1.9)}
+.kmap .pt.is-on text{font-weight:600}
+.kmap .home rect{fill:var(--sumi)}
+.kmap .home text,.kmap .sta text{font-size:12px}
+.kmap .home .d{font-size:10.5px;fill:var(--sumi-2)}
+.kmap .sta circle{fill:var(--wakaba);stroke:var(--sumi);stroke-width:1.4}
+.kmap .north path{fill:none;stroke:var(--sumi-3);stroke-width:1.2}
+.kmap .north text{font:500 9.5px var(--futura);fill:var(--sumi-3)}
+.kmap a{cursor:pointer}
+.kyo__list .stay{margin-top:0;margin-bottom:clamp(20px,3vh,30px)}
+.place{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(14px,2vw,24px);padding-block:clamp(22px,3.4vh,34px);border-top:1px solid var(--line);scroll-margin-top:90px}
+.place .k{position:absolute;top:46px;left:0}
+.seal{display:grid;place-items:center;width:46px;height:46px;border:1.5px solid var(--shu);border-radius:5px;color:var(--shu);font:400 25px/1 var(--mincho);transform:rotate(-4deg);transition:background-color .5s,color .5s}
+.place.is-on .seal{background:var(--shu);color:var(--wakaba)}
+.place h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em .7em;font:400 clamp(26px,2.9vw,36px)/1.15 var(--mincho);letter-spacing:.05em}
+.place h3 small{font:500 12px/1 var(--futura);letter-spacing:.12em;color:var(--sumi-2)}
+.place p{margin-top:10px;font-size:15.5px;color:var(--sumi-2);max-width:34em}
+.city--kyoto .facts dt{color:var(--koke)}
+
+/* ---------- Kyoto → Osaka: the taxi ---------- */
+.taxi{background:var(--wakaba);padding-block:clamp(8px,2vh,24px) clamp(20px,4vh,44px)}
+.taxi h2,.again h2{font:400 clamp(34px,5vw,64px)/1.2 var(--song);letter-spacing:.06em;margin-top:10px}
+.taxi .lead{margin-top:clamp(18px,3vh,28px)}
+.versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);margin-top:clamp(28px,5vh,48px)}
+.opt{padding:clamp(18px,2.4vw,28px);border:1px solid rgba(22,32,43,.18);border-radius:18px}
+.opt__tag{font:400 12.5px/1 var(--hei);letter-spacing:.14em;color:var(--sumi-2)}
+.opt h3{margin-top:10px;font:400 clamp(26px,3vw,36px)/1.2 var(--song);letter-spacing:.1em}
+.opt .facts dt{color:var(--sumi-3)}
+.opt--picked{background:var(--sumi);border-color:var(--sumi);color:var(--wakaba)}
+.opt--picked .opt__tag{color:var(--akari)}
+.opt--picked .facts dt{color:#8FA0AE}
+.opt--picked .facts dd{color:#D5DED2}
+.taxi__aside{margin-top:clamp(22px,4vh,36px);max-width:38em;font-size:15.5px;color:var(--sumi-2)}
+
+/* ---------- Osaka ---------- */
+.osa{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4.2fr);gap:clamp(34px,5vw,80px);align-items:start;margin-top:clamp(36px,6vh,72px)}
+.osa .stay{margin-top:0}
+.umeda{margin-top:clamp(28px,5vh,44px)}
+.umeda__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"gg gfn gfn ." "gg gfs yodo hep" "jr jr jr hk" ". . hs hs";gap:clamp(6px,1vw,10px)}
+.blk{min-width:0;min-height:clamp(60px,7.4vw,88px);display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:clamp(8px,1.2vw,14px);border:1px solid rgba(221,183,121,.4);border-radius:10px;font-size:clamp(12px,1.15vw,14.5px);line-height:1.4}
+.blk small{font-size:.84em;line-height:1.45;color:var(--kinu-2)}
+.blk--home{background:var(--kin);border-color:var(--kin);color:var(--budo)}
+.blk--home small{color:rgba(29,19,32,.8)}
+.blk--jr{background:rgba(244,235,221,.07)}
+.blk--gg{border-style:dashed}
+.receipt{position:relative;margin-bottom:10px;padding:clamp(22px,2.6vw,32px) clamp(18px,2.2vw,28px) clamp(20px,2.4vw,28px);background:var(--paper);color:#231A1F;transform:rotate(1.4deg);box-shadow:0 34px 60px -30px rgba(0,0,0,.75)}
+.receipt::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/18px 9px,linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/18px 9px}
+.receipt__t{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px dashed rgba(35,26,31,.45);font:500 15px/1 var(--futura);letter-spacing:.34em}
+.receipt__t span{font:400 17px/1 var(--song);letter-spacing:.3em}
+.receipt dl{display:grid;gap:11px;padding-block:16px;border-bottom:1px dashed rgba(35,26,31,.45)}
+.receipt dl div{display:grid;grid-template-columns:3.2em minmax(0,1fr);column-gap:12px;font-size:14.5px;line-height:1.6}
+.receipt dt{font:400 13px/1.85 var(--song);letter-spacing:.2em;color:#6F5F66}
+.receipt__n{margin-top:14px;font-size:13px;line-height:1.75;color:#55474D}
+.osa__side .tip{margin-top:clamp(34px,6vh,56px)}
+
+/* ---------- afterward ---------- */
+.again{background:var(--haku);padding-block:clamp(40px,8vh,96px) clamp(56px,10vh,120px)}
+.again__head{position:relative}
+.again__head .k{position:absolute;top:62%;left:0}
+.again .lead{margin-top:clamp(18px,3vh,28px)}
+.again__cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,84px);margin-top:clamp(36px,6vh,64px)}
+.again__cols h3,.coda h3{padding-bottom:14px;border-bottom:1px solid var(--line);font:400 15px/1 var(--song);letter-spacing:.4em;color:var(--sumi-2)}
+.again__cols li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;padding-block:18px;border-bottom:1px solid var(--line)}
+.again__cols li::before{content:"";width:9px;height:9px;margin-top:.72em;border-radius:50%;background:var(--thread)}
+.again__cols .swap li::before{background:none;border:2px solid var(--shu)}
+.again__cols li b{display:block;font:400 20px/1.5 var(--song)}
+.again__cols li p{margin-top:4px;font-size:15px;color:var(--sumi-2)}
+.coda{margin-top:clamp(40px,7vh,76px)}
+.coda p{margin-top:clamp(18px,3vh,26px);max-width:31em;font:400 clamp(19px,2.05vw,26px)/1.9 var(--song);text-wrap:pretty}
+.coda__end{margin-top:6px}
+.foot{background:var(--haku);padding-block:26px 44px;font-size:12.5px;line-height:1.7;color:var(--sumi-3)}
+.foot .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;padding-top:22px;border-top:1px solid var(--line)}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- motion ---------- */
+@keyframes settle{from{transform:translateY(22px)}to{transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .js [data-reveal]{transform:translateY(28px);transition:transform 1.1s var(--ease)}
+  .js [data-reveal].is-in{transform:none}
+  .hero .stop,.hero .hop,.hero .mast,.hero__lede{animation:settle 1.2s var(--ease) both;animation-delay:calc(var(--n,0) * 90ms)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- narrow ---------- */
+@media (max-width:860px){
+  .kyo,.osa{grid-template-columns:minmax(0,1fr)}
+  .kmap{position:static;max-width:420px;margin-inline:auto}
+  .kmap svg{max-height:none}
+  .chap--r + .lead{margin-left:0}
+}
+@media (max-width:760px){
+  body{font-size:15.5px}
+  .hero__lede{grid-column:1/-1;margin-left:0}
+  .mast{grid-row:2}
+  .stop--tokyo{--off:30%}.stop--kyoto{--off:15%}.stop--osaka{--off:0%}
+  .hop--a{--off:24%}.hop--b{--off:9%}
+  .notes3,.duo,.versus,.again__cols{grid-template-columns:minmax(0,1fr)}
+  .st:not(.st--key):not(.st--home) b{display:none}
+  .steps{grid-template-columns:minmax(0,1fr);gap:8px}
+  .steps li{padding-top:7px}
+  .steps li > span{font-size:13px;line-height:1.6}
+  .window{aspect-ratio:16/10;max-height:32vh}
+  .car__note{font-size:12.5px;line-height:1.6}
+  .spot__art{aspect-ratio:1/1}
+}
+@media (max-height:560px){
+  .seam--dawn{height:auto;padding-block:40px}
+  .ride{position:static;height:auto}
+}
+</style>
+</head>
+<body>
+<nav class="dock" aria-label="章节" data-hidden data-tone="light">
+  <span class="dock__pill" aria-hidden="true"></span>
+  <a href="#top" data-nav="top">路线</a>
+  <a href="#tokyo" data-nav="tokyo" lang="ja">東京</a>
+  <a href="#kyoto" data-nav="kyoto" lang="ja">京都</a>
+  <a href="#osaka" data-nav="osaka" lang="ja">大阪</a>
+  <a href="#again" data-nav="again">重来一次</a>
+</nav>
+
+<main lang="zh-CN">
+<svg class="thread" id="thread" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="thread-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#2C4E8D"/></linearGradient></defs>
+  <path id="t-ghost" fill="none" stroke="url(#thread-grad) #2C4E8D" stroke-width="1" stroke-dasharray="1 7" stroke-linecap="round" opacity=".6"/>
+  <path id="t-ink" fill="none" stroke="url(#thread-grad) #2C4E8D" stroke-width="1.8" stroke-linecap="round"/>
+  <g id="t-nodes" fill="url(#thread-grad) #2C4E8D"></g>
+  <circle id="t-halo" r="11" fill="url(#thread-grad) #2C4E8D" opacity=".2"/>
+  <circle id="t-dot" r="4.4" fill="url(#thread-grad) #2C4E8D"/>
+</svg>
+
+<!-- ============ 路线 ============ -->
+<header class="band hero" id="top" data-tone="light" data-nav="top" data-ink="#2C4E8D">
+  <div class="w"><div class="in hero__in">
+    <p class="hero__meta"><span>JAPAN · 2026</span><span>05.12 — 05.25</span></p>
+    <div class="mast" style="--n:0">
+      <h1>三种日本</h1>
+      <p><span lang="ja">東京・京都・大阪</span>　十二天</p>
+    </div>
+    <ol class="route" aria-label="路线">
+      <li class="stop stop--tokyo" style="--n:1"><a href="#tokyo"><i class="dot" data-knot="self"></i><span class="stop__txt"><span class="stop__name" lang="ja">東京</span><span class="stop__meta"><span class="stop__days"><b>5</b>天</span><span class="stop__what">现代都市</span></span><span class="stop__where">涩谷 · 银座</span></span></a></li>
+      <li class="hop hop--a" style="--n:2"><b>新干线</b><span>窗外看到富士山</span></li>
+      <li class="stop stop--kyoto" style="--n:3"><a href="#kyoto"><i class="dot" data-knot="self"></i><span class="stop__txt"><span class="stop__name" lang="ja">京都</span><span class="stop__meta"><span class="stop__days"><b>3</b>天</span><span class="stop__what">庭院</span></span><span class="stop__where">清水寺 · 永观堂 · 伏见稻荷 · 三千院</span></span></a></li>
+      <li class="hop hop--b" style="--n:4"><b>打车</b><span>行李多</span></li>
+      <li class="stop stop--osaka" style="--n:5"><a href="#osaka"><i class="dot" data-knot="self"></i><span class="stop__txt"><span class="stop__name" lang="ja">大阪</span><span class="stop__meta"><span class="stop__days"><b>4</b>天</span><span class="stop__what">购物</span></span><span class="stop__where">梅田商圈 · 免税</span></span></a></li>
+    </ol>
+    <div class="hero__lede" style="--n:6">
+      <i class="k" data-knot="gl"></i>
+      <p>十二天，一条线，三座城。前五天在东京看现代都市，中间三天在京都看庭院，最后四天在大阪购物。这一页是我走完之后整理的，写了怎么排、住哪里、怎么走，还有重来一次会换的做法。</p>
+      <p class="hero__by">高凯堃</p>
+    </div>
+  </div></div>
+</header>
+
+<section class="band glance" data-tone="light" data-nav="top" data-ink="#2C4E8D" aria-label="速览">
+  <div class="w"><div class="in">
+    <div class="days">
+      <div class="days__g days__g--tokyo" style="--n:5">
+        <ol class="days__cells" aria-label="第 1 到第 5 天"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li></ol>
+        <p class="days__cap"><b lang="ja">東京</b>5 天</p>
+      </div>
+      <p class="days__hop">新干线</p>
+      <div class="days__g days__g--kyoto" style="--n:3">
+        <ol class="days__cells" aria-label="第 6 到第 8 天"><li>6</li><li>7</li><li>8</li></ol>
+        <p class="days__cap"><b lang="ja">京都</b>3 天</p>
+      </div>
+      <p class="days__hop">打车</p>
+      <div class="days__g days__g--osaka" style="--n:4">
+        <ol class="days__cells" aria-label="第 9 到第 12 天"><li>9</li><li>10</li><li>11</li><li>12</li></ol>
+        <p class="days__cap"><b lang="ja">大阪</b>4 天</p>
+      </div>
+    </div>
+    <dl class="notes3">
+      <div data-reveal><dt>顺序</dt><dd>从芝加哥飞到东京，最后从大阪飞上海。先都市，再庭院，最后购物，买的东西不用跟着再换城市。</dd></div>
+      <div data-reveal><dt>住处</dt><dd>三家酒店离车站都近。东京的大仓在虎之门，京都的平松在乌丸御池，大阪的洲际和大阪站连着。</dd></div>
+      <div data-reveal><dt>交通</dt><dd>城里全程看 Google Maps 坐地铁。东京到京都坐新干线。京都到大阪行李多，改成打车。</dd></div>
+    </dl>
+  </div></div>
+</section>
+
+<div class="band tail tail--night" data-tone="light>dark:.42" data-nav="top>tokyo:.5" aria-hidden="true"></div>
+
+<!-- ============ 東京 ============ -->
+<section class="band city city--tokyo" id="tokyo" data-tone="dark" data-nav="tokyo" data-ink="#EDBB74">
+  <div class="w"><div class="in">
+    <header class="chap">
+      <i class="k" data-knot="gl" data-node></i>
+      <p class="chap__no">DAY 1 — 5</p>
+      <h2 class="chap__name" lang="ja">東京</h2>
+      <p class="chap__tag">现代都市</p>
+    </header>
+    <p class="lead">前五天在东京，看的是日本现代都市的一面。去了涩谷和银座，涩谷看路口，银座看橱窗。</p>
+
+    <div class="stay" data-reveal>
+      <span class="mark" aria-hidden="true">住</span>
+      <div>
+        <h3><span class="latin">The Okura Tokyo</span><small>大仓东京酒店 · 虎之门</small></h3>
+        <p>酒店在虎之门。往东约 2 公里是银座，往西约 4 公里是涩谷，两处都在地铁银座线上。大堂照 1962 年老本馆的样子复原，顶上挂着一串串多面体的吊灯。</p>
+      </div>
+    </div>
+
+    <figure class="gline" data-reveal aria-label="地铁银座线：虎之门到银座 2 站，虎之门到涩谷 6 站">
+      <div class="gline__track">
+        <span class="span span--a"><span>6 站</span></span>
+        <span class="span span--b"><span>2 站</span></span>
+        <span class="st st--key" style="--i:0"><i></i><b lang="ja">渋谷</b><em>涩谷</em></span>
+        <span class="st" style="--i:1"><i></i><b lang="ja">表参道</b></span>
+        <span class="st" style="--i:2"><i></i><b lang="ja">外苑前</b></span>
+        <span class="st" style="--i:3"><i></i><b lang="ja">青山一丁目</b></span>
+        <span class="st" style="--i:4"><i></i><b lang="ja">赤坂見附</b></span>
+        <span class="st" style="--i:5"><i></i><b lang="ja">溜池山王</b></span>
+        <span class="st st--home" style="--i:6"><i></i><b lang="ja">虎ノ門</b><em>酒店</em></span>
+        <span class="st" style="--i:7"><i></i><b lang="ja">新橋</b></span>
+        <span class="st st--key" style="--i:8"><i></i><b lang="ja">銀座</b><em>银座</em></span>
+      </div>
+      <figcaption>地铁银座线。从酒店走到虎之门站约 10 分钟，往一头坐 2 站、3 分钟到银座，往另一头坐 6 站、12 分钟到涩谷。</figcaption>
+    </figure>
+
+    <div class="duo">
+      <article class="spot" data-reveal>
+        <div class="spot__art"><canvas id="scramble" role="img" aria-label="涩谷全向十字路口的示意动画：行人绿灯时，四个街角的人同时过街"></canvas></div>
+        <div class="spot__body">
+          <h3><span lang="ja">渋谷</span><small>涩谷</small></h3>
+          <p>站前的全向十字路口。行人绿灯一亮，四条斑马线和两条对角线同时放行，四面八方的人一起过街。</p>
+          <dl class="facts"><div><dt>位置</dt><dd>出涩谷站八公口就是。</dd></div></dl>
+        </div>
+      </article>
+      <article class="spot" data-reveal>
+        <div class="spot__art"><div class="facade" aria-hidden="true"></div><span class="facade__st" lang="ja" aria-hidden="true">中央通り</span></div>
+        <div class="spot__body">
+          <h3><span lang="ja">銀座</span><small>银座</small></h3>
+          <p>中央通两侧是百货和品牌旗舰店，一路都是橱窗。</p>
+          <dl class="facts"><div><dt>步行街</dt><dd>周六、周日和节假日的下午，中央通封路给行人走。4 到 9 月是 12:00–18:00，10 到 3 月到 17:00。</dd></div></dl>
+        </div>
+      </article>
+    </div>
+
+    <div class="tip" data-reveal>
+      <span class="mark" aria-hidden="true">行</span>
+      <p>市内交通全程靠 Google Maps。搜目的地，按它给的线路、站台和出口走，不用提前背线路图。</p>
+    </div>
+  </div></div>
+  <i class="k k--abs" data-knot="gl" style="bottom:0"></i>
+</section>
+
+<!-- ============ 東京 → 京都 ============ -->
+<section class="band seam seam--dawn" id="shinkansen" data-tone="dark>light:.5" data-nav="tokyo>kyoto:.55" data-ink="#4F8FCE" aria-label="东京到京都：新干线">
+  <i class="k k--abs" data-knot="gl" style="top:2%"></i>
+  <i class="k k--abs" data-knot="gr" style="top:20%"></i>
+  <i class="k k--abs" data-knot="gr" style="top:97%"></i>
+  <div class="ride">
+    <div class="w"><div class="in">
+      <div class="car">
+        <header class="car__head">
+          <h2>窗外，富士山</h2>
+          <p class="eyebrow"><span lang="ja">東海道新幹線</span>　<span lang="ja">東京 → 京都</span></p>
+        </header>
+        <div class="window">
+          <canvas id="fuji" role="img" aria-label="新干线车窗外的风景示意动画：富士山从窗外经过"></canvas>
+          <span class="window__seat" aria-hidden="true"><b>E</b>靠窗</span>
+        </div>
+        <ol class="steps">
+          <li class="on"><b>东京站发车</b><span>坐「希望号」，到京都约 2 小时 10 分。</span></li>
+          <li><b>40 多分钟后，看右手边</b><span>富士山在行进方向的右侧，过新富士站前后大约 3 分钟看得最清楚。这一趟看到了。</span></li>
+          <li><b>想看，订右侧靠窗</b><span>普通车厢是 E 座，绿色车厢是 D 座。山露不露面要看当天的云。</span>
+            <span class="seats" aria-hidden="true"><i>A</i><i>B</i><i>C</i><i class="gap"></i><i>D</i><i class="e">E</i><em>富士山这一侧</em></span></li>
+        </ol>
+        <p class="car__note"><b>行李</b>三边合计超过 160 厘米的箱子，要提前预约带行李位的座位，不另收费。没订就上车要补 1,000 日元。</p>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ 京都 ============ -->
+<section class="band city city--kyoto" id="kyoto" data-tone="light" data-nav="kyoto" data-ink="#CC482C">
+  <div class="w"><div class="in">
+    <header class="chap chap--r">
+      <i class="k" data-knot="gr" data-node></i>
+      <p class="chap__no">DAY 6 — 8</p>
+      <h2 class="chap__name" lang="ja">京都</h2>
+      <p class="chap__tag">庭院</p>
+    </header>
+    <p class="lead">中间三天换一种日本，看寺院、庭院和山里的苔。五月的京都是新绿的季节，枫叶还是绿的。</p>
+
+    <div class="kyo">
+      <figure class="kmap">
+        <svg viewBox="0 0 380 600" role="img" aria-labelledby="kmap-title">
+          <title id="kmap-title">以酒店为圆心看京都这四处：清水寺约 3 公里，永观堂约 3.5 公里，伏见稻荷约 5 公里，三千院约 14 公里</title>
+          <circle class="ring" cx="100" cy="400" r="150"/>
+          <circle class="ring" cx="100" cy="400" r="300"/>
+          <text class="ringlab" x="34" y="257">5 km</text>
+          <text class="ringlab" x="10" y="106">10 km</text>
+          <path class="river" d="M294 30 C282 90 258 158 236 214 C222 244 184 262 160 283 C148 296 141 312 140 330 C138 354 139 378 138 400 C137 424 132 446 127 466 C122 492 117 518 113 540"/>
+          <text class="rlab" x="226" y="178" transform="rotate(-70 226 178)">高野川</text>
+          <text class="rlab" x="106" y="524" text-anchor="end">鸭川</text>
+          <line class="spoke" x1="100" y1="400" x2="174" y2="448"/>
+          <line class="spoke" x1="100" y1="400" x2="204" y2="383"/>
+          <line class="spoke" x1="100" y1="400" x2="141" y2="540"/>
+          <line class="spoke" x1="100" y1="400" x2="310" y2="32"/>
+          <a href="#p-kiyomizu"><g class="pt" data-pt="kiyomizu"><circle class="halo" cx="174" cy="448" r="10"/><circle class="core" cx="174" cy="448" r="4.6"/><text x="189" y="446">清水寺</text><text class="d" x="189" y="460">约 3 km</text></g></a>
+          <a href="#p-eikando"><g class="pt" data-pt="eikando"><circle class="halo" cx="204" cy="383" r="10"/><circle class="core" cx="204" cy="383" r="4.6"/><text x="219" y="381">永观堂</text><text class="d" x="219" y="395">约 3.5 km</text></g></a>
+          <a href="#p-inari"><g class="pt" data-pt="inari"><circle class="halo" cx="141" cy="540" r="10"/><circle class="core" cx="141" cy="540" r="4.6"/><text x="156" y="538">伏见稻荷</text><text class="d" x="156" y="552">约 5 km</text></g></a>
+          <a href="#p-sanzenin"><g class="pt" data-pt="sanzenin"><circle class="halo" cx="310" cy="32" r="10"/><circle class="core" cx="310" cy="32" r="4.6"/><text x="324" y="30">三千院</text><text class="d" x="324" y="44">约 14 km</text></g></a>
+          <g class="home"><rect x="94" y="394" width="12" height="12" transform="rotate(45 100 400)"/><text x="84" y="398" text-anchor="end">酒店</text><text class="d" x="84" y="412" text-anchor="end">乌丸御池</text></g>
+          <g class="sta"><circle cx="103" cy="478" r="3.4"/><text x="93" y="482" text-anchor="end">京都站</text></g>
+          <g class="north"><path d="M26 52 L26 26 M20 34 L26 26 L32 34"/><text x="26" y="66" text-anchor="middle">N</text></g>
+        </svg>
+        <figcaption>按比例画的距离图。同心圆是到酒店的直线距离，三处在 5 公里以内，三千院在 14 公里外的大原。</figcaption>
+      </figure>
+
+      <div class="kyo__list">
+        <div class="stay" data-reveal>
+          <span class="mark" aria-hidden="true">住</span>
+          <div>
+            <h3><span class="latin">The Hiramatsu Kyoto</span><small>平松京都酒店 · 室町通</small></h3>
+            <p>由一栋明治年间的京町家改建的小酒店，一共 29 间房。走到地铁乌丸御池站约 3 分钟，京都的两条地铁线只在这一站交汇。</p>
+          </div>
+        </div>
+
+        <article class="place" id="p-kiyomizu" data-place="kiyomizu" data-reveal>
+          <i class="k" data-knot="gr" data-node="sm"></i>
+          <span class="seal" lang="ja" aria-hidden="true">清</span>
+          <div>
+            <h3><span lang="ja">清水寺</span><small>约 3 KM</small></h3>
+            <p>搭在山坡上的木造舞台，底下是一整片树。五月去，脚下全是绿的。</p>
+            <dl class="facts">
+              <div><dt>去法</dt><dd>最近的地铁站是东西线东山站，从乌丸御池坐 3 站，出站再走约半小时。坐公交到五条坂或清水道更近，下车后上坡约 10 分钟。</dd></div>
+              <div><dt>开放</dt><dd>6:00 开门，五月到 18:00。门票 500 日元。</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="place" id="p-eikando" data-place="eikando" data-reveal>
+          <i class="k" data-knot="gr" data-node="sm"></i>
+          <span class="seal" lang="ja" aria-hidden="true">永</span>
+          <div>
+            <h3><span lang="ja">永観堂</span><small>约 3.5 KM</small></h3>
+            <p>京都有名的红叶寺，秋天人最多。五月是青枫，卧龙廊沿着山势一路往上。</p>
+            <dl class="facts">
+              <div><dt>去法</dt><dd>地铁东西线到蹴上站，走过去约 15 分钟。从乌丸御池上车，4 站，不用换乘。</dd></div>
+              <div><dt>开放</dt><dd>9:00–17:00，16:00 停止入场。门票 1,000 日元。</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="place" id="p-inari" data-place="inari" data-reveal>
+          <i class="k" data-knot="gr" data-node="sm"></i>
+          <span class="seal" lang="ja" aria-hidden="true">稲</span>
+          <div>
+            <h3><span lang="ja">伏見稲荷大社</span><small>约 5 KM</small></h3>
+            <p>千本鸟居。朱红色的鸟居一座接一座，顺着山路往上排。</p>
+            <dl class="facts">
+              <div><dt>去法</dt><dd>从乌丸御池坐地铁 3 站到京都站，换 JR 奈良线，5 分钟到稻荷站，出站就是。</dd></div>
+              <div><dt>开放</dt><dd>全天开放，不收门票。只看千本鸟居这一段约半小时，走完整座山要两三个小时。</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="place" id="p-sanzenin" data-place="sanzenin" data-reveal>
+          <i class="k" data-knot="gr" data-node="sm"></i>
+          <span class="seal" lang="ja" aria-hidden="true">三</span>
+          <div>
+            <h3><span lang="ja">三千院</span><small>约 14 KM</small></h3>
+            <p>在京都北边的大原，山里。杉树底下是整片的苔，小石地藏半埋在苔里。四处里它最远。</p>
+            <dl class="facts">
+              <div><dt>去法</dt><dd>地铁乌丸线坐 7 站到终点国际会馆，换京都巴士 19 路约 20 分钟到大原，下车再走约 10 分钟。</dd></div>
+              <div><dt>开放</dt><dd>9:00–17:00，门票 700 日元。单程约 1 小时，算上来回要留出大半天。</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <div class="tip" data-reveal>
+          <span class="mark" aria-hidden="true">行</span>
+          <p>京都的地铁只有两条线，去景点常要再接一段巴士或步行。Google Maps 会把地铁、巴士和步行拼成一条路线。</p>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <i class="k k--abs" data-knot="gr" style="bottom:0"></i>
+</section>
+
+<!-- ============ 京都 → 大阪 ============ -->
+<section class="band taxi" id="taxi" data-tone="light" data-nav="kyoto" aria-label="京都到大阪：打车">
+  <div class="w"><div class="in">
+    <p class="eyebrow"><span lang="ja">京都 → 大阪</span></p>
+    <h2>行李多，这一段打车</h2>
+    <p class="lead">城里一直坐地铁，东京到京都坐新干线，到这一段换成了打车。按导航该坐电车，但行李多，带着它们进站、上下车、出站再找酒店太费劲。</p>
+    <div class="versus">
+      <div class="opt" data-reveal>
+        <p class="opt__tag">导航给的</p>
+        <h3>电车</h3>
+        <dl class="facts">
+          <div><dt>车程</dt><dd>JR 新快速，京都站到大阪站 29 分钟。</dd></div>
+          <div><dt>两头</dt><dd>自己带着全部行李进站、出站。</dd></div>
+          <div><dt>车费</dt><dd>580 日元。</dd></div>
+        </dl>
+      </div>
+      <div class="opt opt--picked" data-reveal>
+        <p class="opt__tag">实际走的</p>
+        <h3>打车</h3>
+        <dl class="facts">
+          <div><dt>车程</dt><dd>约 53 公里，一个多小时。</dd></div>
+          <div><dt>两头</dt><dd>酒店门口上车，酒店门口下车。</dd></div>
+          <div><dt>车费</dt><dd>网上估价约 2 万日元。</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="taxi__aside">不想付这笔车费，可以提前一天把大件行李从酒店寄到下一家酒店，一般隔天到，人轻装坐电车。</p>
+  </div></div>
+</section>
+
+<div class="band tail tail--dusk" data-tone="light>dark:.56" data-nav="kyoto>osaka:.5" aria-hidden="true">
+  <div class="sun"></div>
+  <i class="k k--abs" data-knot="gr" style="top:16%"></i>
+  <i class="k k--abs" data-knot="gl" style="top:84%"></i>
+</div>
+
+<!-- ============ 大阪 ============ -->
+<section class="band city city--osaka" id="osaka" data-tone="dark" data-nav="osaka" data-ink="#DDB779">
+  <div class="w"><div class="in">
+    <header class="chap">
+      <i class="k" data-knot="gl" data-node></i>
+      <p class="chap__no">DAY 9 — 12</p>
+      <h2 class="chap__name" lang="ja">大阪</h2>
+      <p class="chap__tag">购物</p>
+    </header>
+    <p class="lead">最后四天在大阪，主要是购物。住梅田的洲际酒店，商圈就在楼下。</p>
+
+    <div class="osa">
+      <div>
+        <div class="stay" data-reveal>
+          <span class="mark" aria-hidden="true">住</span>
+          <div>
+            <h3><span class="latin">InterContinental Osaka</span><small>大阪洲际酒店 · 梅田</small></h3>
+            <p>酒店在 Grand Front Osaka 北馆楼上，和 JR 大阪站连着，走过去约 5 分钟。往南一路都是商场，东西买多了可以先送回房间再出门。</p>
+          </div>
+        </div>
+        <figure class="umeda" data-reveal>
+          <div class="umeda__grid">
+            <div class="blk blk--gg" style="grid-area:gg">Grand Green Osaka<small>公园和新商场</small></div>
+            <div class="blk blk--home" style="grid-area:gfn">Grand Front Osaka 北馆<small>大阪洲际酒店在这栋楼上</small></div>
+            <div class="blk" style="grid-area:gfs">Grand Front Osaka 南馆</div>
+            <div class="blk" style="grid-area:yodo">友都八喜<small>Yodobashi 梅田</small></div>
+            <div class="blk blk--jr" style="grid-area:jr">JR 大阪站<small>北侧是 LUCUA 和 LUCUA 1100，南侧是大丸梅田店和 LUCUA SOUTH</small></div>
+            <div class="blk" style="grid-area:hep">HEP FIVE</div>
+            <div class="blk" style="grid-area:hs">阪神梅田本店</div>
+            <div class="blk" style="grid-area:hk">阪急梅田本店</div>
+          </div>
+          <figcaption>梅田商圈示意，上北下南，只表示相对位置。图里最远的阪神本店，从酒店走过去约 10 分钟。</figcaption>
+        </figure>
+      </div>
+
+      <div class="osa__side">
+        <div class="receipt" data-reveal>
+          <p class="receipt__t">TAX FREE<span>免税</span></p>
+          <dl>
+            <div><dt>在哪</dt><dd>同一家店，同一天</dd></div>
+            <div><dt>门槛</dt><dd>税前满 5,000 日元</dd></div>
+            <div><dt>带上</dt><dd>护照原件</dd></div>
+            <div><dt>免掉</dt><dd>消费税，多数商品是 10%，结账时直接扣</dd></div>
+            <div><dt>注意</dt><dd>化妆品、食品这类消耗品会封袋，离开日本前不能拆</dd></div>
+          </dl>
+          <p class="receipt__n">这是 2026 年 5 月我去时的规则。2026 年 11 月 1 日起，结账要先付含税价。离境时在机场托运行李之前，带着买的东西刷护照，税再退回来。封袋的规定也取消了。</p>
+        </div>
+        <div class="tip" data-reveal>
+          <span class="mark" aria-hidden="true">买</span>
+          <p>购物放在最后一站。买的东西只用从酒店带到机场，不用再跟着换城市。</p>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <i class="k k--abs" data-knot="gl" style="bottom:0"></i>
+</section>
+
+<div class="band tail tail--morning" data-tone="dark>light:.52" data-nav="osaka>again:.5" aria-hidden="true"></div>
+
+<!-- ============ 重来一次 ============ -->
+<section class="band again" id="again" data-tone="light" data-nav="again" data-ink="#2C4E8D">
+  <div class="w"><div class="in">
+    <header class="again__head">
+      <i class="k" data-knot="gl" data-node></i>
+      <p class="eyebrow">AFTERWARD</p>
+      <h2>重来一次</h2>
+    </header>
+    <p class="lead">大部分会照原样再走一遍，有两处会换个做法。</p>
+    <div class="again__cols">
+      <section data-reveal>
+        <h3>照旧</h3>
+        <ol>
+          <li><div><b>三座城，各看一种日本</b><p>东京看都市，京都看庭院，大阪购物。这个分法不变。</p></div></li>
+          <li><div><b>住在车站边上</b><p>三家酒店出门几分钟就能进站，全程靠 Google Maps 和地铁就够。</p></div></li>
+          <li><div><b>东京和京都之间坐新干线</b><p>两个多小时，窗外有富士山。反方向坐，富士山也还是在 E 座这一侧。</p></div></li>
+        </ol>
+      </section>
+      <section data-reveal>
+        <h3>换个做法</h3>
+        <ol class="swap">
+          <li><div><b>路线反过来走</b><p>这次是芝加哥飞东京，最后从大阪飞上海。应该先飞大阪，大阪、京都、东京一路往东，再从东京飞上海，机票便宜不少。代价是购物成了第一站，买的东西要跟着再走两座城。下次订多城市的机票，两个方向的价格我都会先查一遍。</p></div></li>
+          <li><div><b>行李先走</b><p>下次我会试试在换城市的前一天，把大件行李从酒店寄到下一家酒店，一般隔天到，人轻装坐电车。这次京都到大阪就不用打车了。路线反过来以后，在大阪买的东西也可以这样跟着走。</p></div></li>
+        </ol>
+      </section>
+    </div>
+    <section class="coda" data-reveal>
+      <h3>回头看</h3>
+      <p>路线会反过来，行李会先寄走，看的东西不会换。十二天里我看到了三种日本。东京是现代都市，有涩谷的路口和银座的橱窗。京都是古色古香的庭院，有鸟居、木舞台、新绿的枫和山里的苔。大阪是购物，商圈就在酒店楼下，还能免税。路上还有新干线窗外的富士山。这一趟我很满意。</p>
+    </section>
+    <i class="k coda__end" data-knot="gl" data-node></i>
+  </div></div>
+</section>
+
+<footer class="band foot" data-tone="light" data-nav="again">
+  <div class="w"><div class="in">
+    <p>高凯堃 · <a href="https://kaikungao.github.io/" target="_blank" rel="noopener">kaikungao.github.io</a></p>
+  </div></div>
+</footer>
+</main>
+
+<script>
+(() => {
+'use strict';
+const D = document, root = D.documentElement, main = D.querySelector('main');
+const $ = (s, el = D) => el.querySelector(s), $$ = (s, el = D) => Array.from(el.querySelectorAll(s));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const sy = () => window.scrollY || window.pageYOffset || 0;
+root.classList.add('js');
+
+/* ---------- geometry ---------- */
+const svg = $('#thread');
+const bands = $$('.band', main);
+let geo = [], vh = 0, docH = 0, mainTop = 0, W = 0, H = 0;
+const split = s => { if (!s) return null; const m = /^([\w-]+)>([\w-]+):([\d.]+)$/.exec(s); return m ? { a: m[1], b: m[2], at: +m[3] } : { a: s, b: s, at: 2 }; };
+const pos = el => { let x = 0, y = 0; while (el && el !== main) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; };
+function measure() {
+  svg.style.height = '0px';                       /* the thread must not feed its own height back into the page */
+  vh = window.innerHeight; W = main.clientWidth; H = main.offsetHeight;
+  mainTop = main.getBoundingClientRect().top + sy();
+  docH = Math.max(root.scrollHeight, mainTop + H);
+  geo = bands.map(b => ({ el: b, top: b.offsetTop, h: b.offsetHeight, tone: split(b.dataset.tone), nav: split(b.dataset.nav), ink: b.dataset.ink }));
+}
+const bandAt = y => { for (const g of geo) if (y < g.top + g.h) return g; return geo[geo.length - 1]; };
+
+/* ---------- the thread ---------- */
+const ghost = $('#t-ghost'), inkP = $('#t-ink'), halo = $('#t-halo'), dot = $('#t-dot'), grad = $('#thread-grad'), nodesG = $('#t-nodes');
+const knots = $$('[data-knot]', main), STEP = 12;
+let L = 0, ys = [], cur = 0, nodeList = [], lastOff = -1;
+function buildThread() {
+  if (knots.length < 2) return;
+  const gx = Math.max(13, W / 2 - 542);
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.height = H + 'px';
+  const pts = knots.map(k => {
+    let [x, y] = pos(k); x += k.offsetWidth / 2; y += k.offsetHeight / 2;
+    const m = k.dataset.knot;
+    if (m === 'gl') x = gx; else if (m === 'gr') x = W - gx; else if (m === 'c') x = W / 2;
+    return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+  });
+  for (let i = 1; i < pts.length; i++) if (pts[i][1] < pts[i - 1][1] + 6) pts[i][1] = pts[i - 1][1] + 6;
+  let d = 'M' + pts[0][0] + ' ' + pts[0][1];
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], c = (b[1] - a[1]) * .5;
+    d += 'C' + a[0] + ' ' + (a[1] + c) + ' ' + b[0] + ' ' + (b[1] - c) + ' ' + b[0] + ' ' + b[1];
+  }
+  ghost.setAttribute('d', d); inkP.setAttribute('d', d);
+  L = inkP.getTotalLength(); inkP.style.strokeDasharray = L + ' ' + L;
+  ys = []; for (let l = 0; l < L; l += STEP) ys.push(inkP.getPointAtLength(l).y); ys.push(pts[pts.length - 1][1]);
+  grad.setAttribute('y2', H);
+  const stops = [];
+  geo.forEach(g => { if (g.ink) stops.push([(g.top + g.h * .12) / H, g.ink], [(g.top + g.h * .88) / H, g.ink]); });
+  grad.innerHTML = stops.map(s => '<stop offset="' + s[0].toFixed(4) + '" stop-color="' + s[1] + '"/>').join('');
+  nodesG.innerHTML = ''; nodeList = [];
+  knots.forEach((k, i) => {
+    if (!k.hasAttribute('data-node')) return;
+    const c = D.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', pts[i][0]); c.setAttribute('cy', pts[i][1]); c.setAttribute('r', k.dataset.node === 'sm' ? 4 : 7);
+    nodesG.appendChild(c); nodeList.push({ el: c, y: pts[i][1], on: false });
+  });
+  cur = Math.min(cur, L); lastOff = -1;
+}
+function lenAtY(y) {
+  const n = ys.length - 1; if (n < 1 || y <= ys[0]) return 0; if (y >= ys[n]) return L;
+  let lo = 0, hi = n; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ys[m] <= y) lo = m; else hi = m; }
+  const l0 = lo * STEP, l1 = hi === n ? L : hi * STEP;
+  return l0 + (l1 - l0) * (y - ys[lo]) / Math.max(ys[hi] - ys[lo], .001);
+}
+function updateThread(y) {
+  if (!L) return;
+  const k = .6 + .4 * smooth(.9, 1, y / Math.max(1, docH - vh));
+  const target = lenAtY(y - mainTop + vh * k);
+  cur = reduce || Math.abs(target - cur) < .7 ? target : cur + (target - cur) * .14;
+  const off = Math.round((L - cur) * 10) / 10;
+  if (off === lastOff) return; lastOff = off;
+  inkP.style.strokeDashoffset = off;
+  const p = inkP.getPointAtLength(cur);
+  halo.setAttribute('cx', p.x); halo.setAttribute('cy', p.y); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
+  for (const n of nodeList) { const on = p.y >= n.y - 3; if (on !== n.on) { n.on = on; n.el.classList.toggle('is-on', on); } }
+}
+
+/* ---------- dock ---------- */
+const dock = $('.dock'), links = $$('a', dock), pill = $('.dock__pill'), carEl = $('.car');
+let tone = '', nav = '';
+function movePill() { const a = links.find(l => l.dataset.nav === nav); if (!a) return; pill.style.width = a.offsetWidth + 'px'; pill.style.transform = 'translateX(' + a.offsetLeft + 'px)'; }
+function updateDock(y) {
+  const py = y - mainTop + 34, g = bandAt(py), f = (py - g.top) / g.h; let t = g.tone ? (f < g.tone.at ? g.tone.a : g.tone.b) : 'light';
+  if (carEl && g.el.id === 'shinkansen') { const r = carEl.getBoundingClientRect(); if (r.top < 40 && r.bottom > 34) t = 'light'; }
+  if (t !== tone) { tone = t; dock.dataset.tone = t; }
+  const qy = y - mainTop + vh * .4, g2 = bandAt(qy), f2 = (qy - g2.top) / g2.h, n = g2.nav ? (f2 < g2.nav.at ? g2.nav.a : g2.nav.b) : nav;
+  if (n !== nav) { nav = n; links.forEach(l => { if (l.dataset.nav === n) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); }); movePill(); }
+  const hide = y < Math.min(240, vh * .32);
+  if (hide !== dock.hasAttribute('data-hidden')) dock.toggleAttribute('data-hidden', hide);
+}
+
+/* ---------- reveal (from a visible resting state) ---------- */
+const revs = $$('[data-reveal]');
+if (!reduce && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .04 });
+  revs.forEach(el => io.observe(el));
+} else revs.forEach(el => el.classList.add('is-in'));
+
+/* ---------- Ginza façades ---------- */
+const fac = $('.facade');
+if (fac) {
+  [[1.1, 64, 3, 6], [1.5, 90, 4, 8], [1, 76, 3, 7], [1.7, 100, 5, 9], [1.2, 82, 3, 8], [1.4, 70, 4, 6], [.9, 86, 3, 8]].forEach((b, i) => {
+    const el = D.createElement('div'); el.className = 'bld';
+    el.style.cssText = '--w:' + b[0] + ';--h:' + b[1] + '%;--c:' + b[2] + ';grid-template-rows:repeat(' + b[3] + ',minmax(0,1fr))';
+    for (let k = 0; k < b[2] * b[3]; k++) {
+      const w = D.createElement('i');
+      if (k >= b[2] * (b[3] - 1)) w.className = 'lit shop'; else if (rnd(i * 97 + k * 13) > .5) w.className = 'lit';
+      el.appendChild(w);
+    }
+    fac.appendChild(el);
+  });
+}
+
+/* ---------- Shibuya scramble ---------- */
+const scramble = (() => {
+  const cv = $('#scramble'); if (!cv) return null;
+  const c = cv.getContext('2d'), C = [[.28, .28], [.72, .28], [.72, .72], [.28, .72]], CY = 14.4;
+  let w = 0, h = 0, S = 0, ox = 0, oy = 0, t0 = -1;
+  const A = Array.from({ length: 88 }, (_, i) => ({ c: i % 4, to: -1, a: rnd(i * 3 + 1), r: rnd(i * 5 + 2), lat: (rnd(i * 7 + 3) - .5) * .046, sz: 1.5 + rnd(i * 11 + 4) * 1.2, warm: rnd(i * 13 + 5) > .7, cyc: -1, dep: Infinity, next: 0, t0: 0, v: .16, path: null, seg: null, len: 0 }));
+  const wait = (a, k) => { const ang = (k * 90 + 180 + a.a * 90) * Math.PI / 180, rad = .018 + a.r * .085; return [C[k][0] + Math.cos(ang) * rad, C[k][1] + Math.sin(ang) * rad]; };
+  function go(a, to, T) {
+    const p0 = wait(a, a.c), p3 = wait(a, to), A0 = C[a.c], B0 = C[to], dx = B0[0] - A0[0], dy = B0[1] - A0[1], l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l;
+    const p1 = [A0[0] - uy * a.lat + ux * .02, A0[1] + ux * a.lat + uy * .02], p2 = [B0[0] - uy * a.lat - ux * .02, B0[1] + ux * a.lat - uy * .02];
+    a.path = [p0, p1, p2, p3];
+    a.seg = [Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), Math.hypot(p2[0] - p1[0], p2[1] - p1[1]), Math.hypot(p3[0] - p2[0], p3[1] - p2[1])];
+    a.len = a.seg[0] + a.seg[1] + a.seg[2]; a.to = to; a.t0 = T; a.v = .15 + rnd(a.a * 991 + T) * .055;
+  }
+  function at(a, s) { let i = 0; while (i < 2 && s > a.seg[i]) { s -= a.seg[i]; i++; } const u = clamp(s / Math.max(a.seg[i], 1e-4), 0, 1), p = a.path[i], q = a.path[i + 1]; return [lerp(p[0], q[0], u), lerp(p[1], q[1], u)]; }
+  function zebra(P, Q, alpha) {
+    const dx = Q[0] - P[0], dy = Q[1] - P[1], l = Math.hypot(dx, dy);
+    c.save(); c.translate(ox + P[0] * S, oy + P[1] * S); c.rotate(Math.atan2(dy, dx)); c.fillStyle = 'rgba(237,241,247,' + alpha + ')';
+    for (let u = .04; u < l - .05; u += .034) c.fillRect(u * S, -.026 * S, .017 * S, .052 * S);
+    c.restore();
+  }
+  function car(ph, lane, vert, dir, st) {
+    const u = (ph - st) * .7; if (u < 0 || u > 1.3) return;
+    const q = dir > 0 ? -.14 + u : 1.14 - u, tail = q - .08 * dir;
+    const x0 = ox + (vert ? lane : q) * S, y0 = oy + (vert ? q : lane) * S, x1 = ox + (vert ? lane : tail) * S, y1 = oy + (vert ? tail : lane) * S;
+    const g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, 'rgba(255,244,214,.95)'); g.addColorStop(.3, 'rgba(255,224,170,.4)'); g.addColorStop(1, 'rgba(224,86,63,0)');
+    c.strokeStyle = g; c.lineWidth = .013 * S; c.lineCap = 'round'; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+  }
+  function size() { const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2); w = Math.max(2, r.width); h = Math.max(2, r.height); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); c.setTransform(dpr, 0, 0, dpr, 0, 0); S = Math.min(w, h); ox = (w - S) / 2; oy = (h - S) / 2; }
+  function draw(now) {
+    if (t0 < 0) t0 = now;
+    const T = reduce ? 3.4 : (now - t0) / 1000, cyc = Math.floor(T / CY), ph = T - cyc * CY;
+    c.clearRect(0, 0, w, h);
+    c.fillStyle = 'rgba(237,241,247,.04)'; c.fillRect(ox + .31 * S, oy, .38 * S, S); c.fillRect(ox, oy + .31 * S, S, .38 * S);
+    zebra(C[0], C[1], .22); zebra(C[1], C[2], .22); zebra(C[3], C[2], .22); zebra(C[0], C[3], .22); zebra(C[0], C[2], .13); zebra(C[1], C[3], .13);
+    for (const a of A) {
+      if (a.to < 0 && a.cyc !== cyc && ph < 2.6) {
+        a.cyc = cyc; a.dep = rnd(cyc * 31 + a.a * 97) < .94 ? cyc * CY + .15 + rnd(cyc * 17 + a.r * 71) * 2.3 : Infinity;
+        a.next = (a.c + 1 + Math.floor(rnd(cyc * 7 + a.a * 53) * 3)) % 4;
+      }
+      if (a.to < 0 && T >= a.dep) { a.dep = Infinity; go(a, a.next, T); }
+      let x = 0, y = 0;
+      if (a.to >= 0) { const s = (T - a.t0) * a.v; if (s >= a.len) { a.c = a.to; a.to = -1; } else [x, y] = at(a, s); }
+      if (a.to < 0) { [x, y] = wait(a, a.c); if (!reduce) { x += Math.sin(T * 1.3 + a.a * 40) * .0025; y += Math.cos(T * 1.1 + a.r * 40) * .0025; } }
+      c.beginPath(); c.arc(ox + x * S, oy + y * S, a.sz * S / 380, 0, 6.2832); c.fillStyle = a.warm ? 'rgba(237,187,116,.96)' : 'rgba(237,241,247,.92)'; c.fill();
+    }
+    if (ph > 8.4) {
+      [.43, .48].forEach((l, i) => { for (let k = 0; k < 3; k++) { car(ph, l, true, 1, 8.6 + k * .52 + i * .22); car(ph, l, false, -1, 11.3 + k * .52 + i * .22); } });
+      [.52, .57].forEach((l, i) => { for (let k = 0; k < 3; k++) { car(ph, l, true, -1, 8.75 + k * .52 + i * .2); car(ph, l, false, 1, 11.45 + k * .52 + i * .2); } });
+    }
+    c.globalCompositeOperation = 'destination-in';
+    const m = c.createRadialGradient(ox + S / 2, oy + S / 2, S * .36, ox + S / 2, oy + S / 2, S * .58); m.addColorStop(0, '#000'); m.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = m; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over';
+  }
+  return { cv, size, draw, vis: false };
+})();
+
+/* ---------- the Shinkansen window ---------- */
+const fuji = (() => {
+  const cv = $('#fuji'), seam = $('#shinkansen'); if (!cv || !seam) return null;
+  const c = cv.getContext('2d'), steps = $$('.steps li', seam);
+  let w = 0, h = 0, p = 0, step = 0, dirty = true;
+  const houses = Array.from({ length: 30 }, (_, i) => ({ x: rnd(i * 7 + 1), w: 9 + rnd(i * 7 + 2) * 13, h: 6 + rnd(i * 7 + 3) * 7, y: rnd(i * 7 + 4), k: rnd(i * 7 + 5) }));
+  const towers = Array.from({ length: 36 }, (_, i) => ({ x: rnd(i * 5 + 11), w: .018 + rnd(i * 5 + 12) * .03, h: .07 + rnd(i * 5 + 13) * .25 }));
+  const rgb = (a, b, t, al) => 'rgba(' + Math.round(lerp(a[0], b[0], t)) + ',' + Math.round(lerp(a[1], b[1], t)) + ',' + Math.round(lerp(a[2], b[2], t)) + ',' + (al === undefined ? 1 : al) + ')';
+  function size() { const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2); w = Math.max(2, r.width); h = Math.max(2, r.height); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); c.setTransform(dpr, 0, 0, dpr, 0, 0); dirty = true; }
+  function ridge(off, base, amp, k, fill) {
+    c.beginPath(); c.moveTo(0, h);
+    for (let x = 0; x <= w + 8; x += 8) { const u = (x - off) * k; c.lineTo(x, base - amp * (.55 * Math.sin(u) + .3 * Math.sin(u * 2.3 + 1.7) + .15 * Math.sin(u * 5.1 + 4.1))); }
+    c.lineTo(w, h); c.closePath(); c.fillStyle = fill; c.fill();
+  }
+  function mountain(cx, by, bw, bh) {
+    const tw = bw * .04, top = by - bh;
+    c.beginPath(); c.moveTo(cx - bw / 2, by);
+    c.bezierCurveTo(cx - bw * .3, by - bh * .1, cx - bw * .13, by - bh * .62, cx - tw, top + bh * .02);
+    c.lineTo(cx - tw * .4, top - bh * .012); c.lineTo(cx + tw * .2, top + bh * .008); c.lineTo(cx + tw, top + bh * .016);
+    c.bezierCurveTo(cx + bw * .1, by - bh * .68, cx + bw * .165, by - bh * .5, cx + bw * .21, by - bh * .425);
+    c.bezierCurveTo(cx + bw * .24, by - bh * .405, cx + bw * .27, by - bh * .3, cx + bw * .33, by - bh * .2);
+    c.bezierCurveTo(cx + bw * .4, by - bh * .09, cx + bw * .46, by - bh * .03, cx + bw / 2, by);
+    c.closePath();
+  }
+  function draw(now) {
+    const s = w / 1000, d = reduce ? 6 : now / 1000, day = smooth(0, .42, p);
+    const g = c.createLinearGradient(0, 0, 0, h * .88); g.addColorStop(0, rgb([74, 84, 142], [104, 158, 216], day)); g.addColorStop(1, rgb([246, 190, 158], [229, 240, 247], day));
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    const bh = h * .6, bw = bh * 3.05, by = h * .83, cx = lerp(-bw * .56, w + bw * .56, clamp((p - .12) / .76, 0, 1));
+    if (cx > -bw * .6 && cx < w + bw * .6) {
+      const top = by - bh;
+      mountain(cx, by, bw, bh);
+      const mg = c.createLinearGradient(0, top, 0, by); mg.addColorStop(0, rgb([34, 40, 84], [78, 108, 162], day)); mg.addColorStop(1, rgb([168, 130, 150], [186, 206, 226], day));
+      c.fillStyle = mg; c.fill();
+      c.save(); c.clip();
+      c.beginPath(); c.moveTo(cx - bw * .2, top - 6);
+      for (let i = 0; i <= 16; i++) { const x = cx - bw * .17 + bw * .34 * i / 16, long = i % 2 ? .13 + rnd(i * 3.3) * .14 : .05 + rnd(i * 1.7) * .05; c.lineTo(x, top + bh * (.14 + long)); }
+      c.lineTo(cx + bw * .2, top - 6); c.closePath(); c.fillStyle = rgb([252, 216, 200], [250, 252, 255], day); c.fill();
+      c.restore();
+    }
+    const hz = c.createLinearGradient(0, h * .46, 0, by + 2); hz.addColorStop(0, rgb([245, 190, 160], [240, 246, 250], day, 0)); hz.addColorStop(1, rgb([245, 190, 160], [240, 246, 250], day, .86));
+    c.fillStyle = hz; c.fillRect(0, h * .46, w, by + 2 - h * .46);
+    ridge(d * 5 * s + p * w * .22, h * .835, h * .034, .0042 / s, rgb([112, 104, 150], [124, 156, 186], day));
+    const ca = 1 - smooth(.04, .3, p);
+    if (ca > .01) {
+      c.globalAlpha = ca; c.fillStyle = rgb([34, 42, 80], [72, 90, 124], day);
+      const off = d * 26 * s + p * w * 1.2, span = w * 1.6;
+      for (const b of towers) { const x = ((b.x * span + off) % span + span) % span - w * .3; c.fillRect(x, h * .9 - b.h * h, b.w * w, b.h * h + 2); }
+      c.globalAlpha = 1;
+    }
+    ridge(d * 20 * s + p * w * .7, h * .89, h * .028, .0065 / s, rgb([80, 84, 124], [104, 144, 130], day));
+    ridge(d * 60 * s + p * w * 1.6, h * .928, h * .011, .011 / s, rgb([62, 70, 98], [122, 172, 96], day));
+    const hoff = d * 110 * s + p * w * 2.2, hspan = w * 2.4;
+    for (const o of houses) {
+      const x = ((o.x * hspan + hoff) % hspan + hspan) % hspan - w * .2, y = h * (.918 + o.y * .028), ww = o.w * Math.max(s, .5), hh = o.h * Math.max(s, .5);
+      c.fillStyle = o.k > .5 ? rgb([44, 50, 80], [244, 244, 238], day) : rgb([40, 46, 74], [214, 222, 226], day); c.fillRect(x, y - hh, ww, hh);
+      c.fillStyle = rgb([30, 36, 62], [92, 104, 118], day); c.beginPath(); c.moveTo(x - 1.5, y - hh); c.lineTo(x + ww / 2, y - hh * 1.55); c.lineTo(x + ww + 1.5, y - hh); c.closePath(); c.fill();
+    }
+    c.fillStyle = rgb([40, 46, 72], [96, 138, 84], day); c.fillRect(0, h * .948, w, h * .06);
+    c.fillStyle = rgb([52, 58, 84], [166, 174, 172], day); c.fillRect(0, h * .972, w, h * .03);
+    if (!reduce) {
+      const gap = w * 1.15, poff = d * 1500 * s, pw = w * .024;
+      for (let i = 0; i < 2; i++) { const x = ((i * gap + poff) % (w + gap)) - gap * .2; const pg = c.createLinearGradient(x, 0, x + pw, 0); pg.addColorStop(0, 'rgba(26,32,48,0)'); pg.addColorStop(.5, 'rgba(26,32,48,.11)'); pg.addColorStop(1, 'rgba(26,32,48,0)'); c.fillStyle = pg; c.fillRect(x, 0, pw, h); }
+    }
+    const sg = c.createLinearGradient(0, 0, w * .62, h); sg.addColorStop(0, 'rgba(255,255,255,.14)'); sg.addColorStop(.5, 'rgba(255,255,255,0)'); c.fillStyle = sg; c.fillRect(0, 0, w, h);
+    dirty = false;
+  }
+  function progress(y) {
+    const top = seam.offsetTop + mainTop, span = seam.offsetHeight - vh;
+    const np = span > 40 ? clamp((y - top) / span, 0, 1) : clamp((y + vh * .6 - top) / Math.max(1, seam.offsetHeight), 0, 1);
+    if (np !== p) { p = np; dirty = true; }
+    const st = p < .3 ? 0 : p < .68 ? 1 : 2;
+    if (st !== step) { step = st; steps.forEach((li, i) => li.classList.toggle('on', i === st)); }
+  }
+  return { cv, size, draw, progress, vis: false, get dirty() { return dirty; } };
+})();
+
+/* ---------- Kyoto: the list and the map point at each other ---------- */
+const kmap = $('.kmap');
+if (kmap) {
+  const places = $$('.place'), pts = $$('[data-pt]', kmap);
+  const set = id => { pts.forEach(g => g.classList.toggle('is-on', g.dataset.pt === id)); places.forEach(p => p.classList.toggle('is-on', p.dataset.place === id)); };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(e.target.dataset.place); }), { rootMargin: '-40% 0px -50% 0px' });
+    places.forEach(p => io.observe(p));
+  }
+  places.forEach(p => p.addEventListener('pointerenter', () => set(p.dataset.place)));
+  pts.forEach(g => g.addEventListener('pointerenter', () => set(g.dataset.pt)));
+}
+
+/* ---------- the sun over the dusk seam ---------- */
+const sun = $('.sun'), dusk = $('.tail--dusk');
+function sunMove(y) {
+  if (!sun || reduce) return;
+  const top = dusk.offsetTop + mainTop, hh = dusk.offsetHeight, f = clamp((y + vh - top) / (hh + vh), 0, 1);
+  sun.style.transform = 'translate3d(0,' + (f * hh * .46).toFixed(1) + 'px,0)'; sun.style.opacity = (1 - smooth(.62, .98, f)).toFixed(3);
+}
+
+/* ---------- canvases only run while on screen ---------- */
+if ('IntersectionObserver' in window) {
+  const vo = new IntersectionObserver(es => es.forEach(e => { [scramble, fuji].forEach(m => { if (m && m.cv === e.target) m.vis = e.isIntersecting; }); }), { rootMargin: '80px' });
+  [scramble, fuji].forEach(m => { if (m) vo.observe(m.cv); });
+} else [scramble, fuji].forEach(m => { if (m) m.vis = true; });
+
+/* ---------- loop ---------- */
+let lastY = -1, drewScramble = false;
+function relayout() {
+  measure();
+  const now = performance.now();                  /* both pictures get a first frame even before they scroll into view */
+  if (fuji) { fuji.size(); fuji.progress(sy()); fuji.draw(now); }
+  if (scramble) { scramble.size(); scramble.draw(now); drewScramble = true; }
+  buildThread(); lastY = -1; movePill();
+}
+function loop(now) {
+  const y = sy();
+  if (y !== lastY) { lastY = y; updateDock(y); if (fuji) fuji.progress(y); sunMove(y); }
+  updateThread(y);
+  if (fuji && fuji.vis && (!reduce || fuji.dirty)) fuji.draw(now);
+  if (scramble && scramble.vis && (!reduce || !drewScramble)) { scramble.draw(now); drewScramble = true; }
+  requestAnimationFrame(loop);
+}
+let rz = 0;
+window.addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(relayout); });
+window.addEventListener('load', relayout);
+if ('ResizeObserver' in window) new ResizeObserver(() => { if (Math.abs(main.offsetHeight - H) > 2 || Math.abs(main.clientWidth - W) > 1) relayout(); }).observe(main);
+relayout(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
