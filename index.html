@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>高凯堃 · AI 产品作品集</title>
-<meta name="description" content="高凯堃的 AI 产品作品集：旅游分账助手 TripSplit、途迹 Tuji Travel、ProteinWallet 三个项目，每个讲清目标用户、关键判断、方案与验证结果，以及共享单车供需潮汐定位、LLM 新闻信号与投资组合决策等研究。">
+<meta name="description" content="高凯堃的 AI 产品作品集：旅游分账助手 TripSplit、途迹 Tuji Travel、ProteinWallet 三个项目，每个讲清目标用户、关键判断、方案与验证结果，以及 LLM 新闻信号与投资组合决策、USDA 农场认证结果预测两段研究。">
 <meta property="og:title" content="高凯堃 · AI 产品作品集">
-<meta property="og:description" content="三个从痛点到上线与评测的产品项目，三段数据与评测驱动的科研。">
+<meta property="og:description" content="三个从痛点到上线与评测的产品项目，两段数据与评测驱动的科研。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◎</text></svg>">
@@ -113,6 +113,7 @@
       <a href="https://kaikungao.github.io/tuji-travel-planner/" target="_blank" rel="noopener">线上产品</a>
       <a href="https://github.com/KaikunGao/tuji-travel-planner" target="_blank" rel="noopener">GitHub</a>
       <a href="japan/" target="_blank" rel="noopener" title="我自己的一趟行程：东京、京都、大阪十二天">旅行攻略</a>
+      <a href="https://kaikungao.github.io/cancun-trip/" target="_blank" rel="noopener" title="两个人实时共同编辑的行程本：按天排三餐和活动，可以对话改行程">坎昆旅行行程本</a>
     </div>
   </article>
 
@@ -209,30 +210,7 @@
 
 <section id="research">
   <h2 class="sec-title">科研</h2>
-  <p class="sec-sub">三段数据驱动的研究：一段定位共享单车的供需潮汐，一段关于 LLM 信号的边界，一段关于传统机器学习的特征与模型选择。</p>
-  <article class="card research">
-    <header>
-      <h3>共享单车运营管理平台</h3>
-      <span class="meta">基于芝加哥 Divvy 公开数据 · 课程项目 · 2026.10 — 2026.11</span>
-    </header>
-    <div class="browser">
-      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">运营后台原型 · 站点与调度（按高峰时段）</span></div>
-      <div class="screen natural">
-        <img src="assets/divvy-dispatch-hd.jpg" alt="运营后台调度页：左表是早高峰净流出的站点，右表是早高峰净流入的站点，各列为早高峰、晚高峰与全月净流量，下方是调度任务草稿" width="1160" height="720">
-      </div>
-    </div>
-    <p class="try-note"><span>调度页原型：左侧是早高峰缺车的站，右侧是早高峰堆车的站；"全月"一列是按月统计的净流量，放在旁边对照。</span></p>
-    <div class="metrics">
-      <div class="metric"><b>13.9 万</b><span>条官方真实行程，2025 年 1 月</span></div>
-      <div class="metric"><b>34 / 44</b><span>个潮汐站按月统计看不到</span></div>
-      <div class="metric"><b>74 / 94</b><span>回测提前找到的潮汐站，按月仅 41 个</span></div>
-    </div>
-    <ul style="margin:0; padding-left:18px;">
-      <li><b>数据与搭建：</b>接入 Divvy 官方 13.9 万条行程记录与站点实时快照，清洗后建成 9 张表的运营数据库；编写 16 条运营查询，搭建数据看板与 12 页可点击原型。</li>
-      <li><b>分析与发现：</b>按工作日早晚高峰计算站点净流量，识别 44 个潮汐站点；通勤站早晚流向相反、按月汇总相互抵消，其中 34 个在月度口径下无法识别。</li>
-      <li><b>回测验证：</b>前 18 个工作日识别的 36 个潮汐站，最后一周方向全部一致；同等名单长度下高峰口径命中当周 94 个潮汐站中的 74 个，月度口径仅 41 个。</li>
-    </ul>
-  </article>
+  <p class="sec-sub">两段数据驱动的研究：一段关于 LLM 信号的边界，一段关于传统机器学习的特征与模型选择。</p>
   <article class="card research">
     <header>
       <h3>LLM 辅助的序列决策与投资组合研究</h3>
