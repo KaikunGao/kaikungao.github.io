@@ -338,6 +338,15 @@ pre { background: var(--tag); border-radius: 10px; padding: 12px 14px; font-size
   /* 科研: the title, intro and first card's header stay with its screenshot, so they move to the next page together when it does not fit */
   #research .sec-sub, .research header { break-after: avoid; }
   #research .sec-sub { break-inside: avoid; }
+  /* two research cards share the page under TripSplit's last rows: tighter bullets keep the second card whole */
+  .research li { margin-bottom: 6px; }
+  .research li:last-child { margin-bottom: 0; }
+  /* trailing space after the last research card would otherwise have to fit on the same page as its last bullet */
+  #research { padding-bottom: 0; }
+  #research .card:last-child { margin-bottom: 0; }
+  #research .sec-sub { margin-bottom: 8px; }
+  .research header { margin-bottom: 6px; }
+  .research .metrics { margin-bottom: 10px; }
   .showcase { background: none; padding: 0; gap: 12px; justify-content: flex-start; break-inside: avoid; }
   .showcase .phone, .showcase .phone.big { width: 150px; height: 312px; border-width: 5px; box-shadow: none; border-radius: 22px 22px 0 0; }
     .browser .screen { aspect-ratio: auto; }
@@ -352,5 +361,5 @@ pre { background: var(--tag); border-radius: 10px; padding: 12px 14px; font-size
   .win, .push { box-shadow: none; }
   .demo { grid-template-columns: 1fr; }
   a[href^="http"]::after { content: " (" attr(href) ")"; color: #444; font-size: 11px; }
-  .contact a::after, .links .more::after { content: none; }
+  .contact a::after, .links .more::after, .links .no-url::after { content: none; }
 }
