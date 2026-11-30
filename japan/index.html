@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#ECF0ED">
 <meta property="og:type" content="article">
 <meta property="og:title" content="三种日本｜东京 · 京都 · 大阪十二天">
-<meta property="og:description" content="路线、住处、交通，和重来一次会换的做法。">
+<meta property="og:description" content="每天的安排、住处、交通，和重来一次会换的做法。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E192D'/%3E%3Cpath d='M9 6c0 9 14 11 14 20' fill='none' stroke='%23EDBB74' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='6' r='3' fill='%23EDBB74'/%3E%3Ccircle cx='23' cy='26' r='3' fill='%23DDB779'/%3E%3C/svg%3E">
 <style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>三种日本｜东京 · 京都 · 大阪十二天</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="东京、京都、大阪十二天：路线、住处、交通，和重来一次会换的做法。">
+<meta name="description" content="东京、京都、大阪十二天：每天的安排、住处、交通，和重来一次会换的做法。">
 <style>
 /* Layout: one thread runs down the page through three cities. The ground changes like the hours of a day:
    pale morning, indigo night (東京), dawn (新幹線), fresh green (京都), dusk (the taxi), wine-dark evening (大阪), morning again. */
@@ -22,7 +22,7 @@
   --sumi:#16202B; --sumi-2:#47535E; --sumi-3:#77828B; --yuki:#EDF1F7; --yuki-2:#A6B3C7; --kinu:#F4EBDD; --kinu-2:#BBA9A8;
   /* one accent per place, plus the keys used on pale ground */
   --akari:#EDBB74; --sora:#4F8FCE; --shu:#CC482C; --koke:#3E6A3C; --kin:#DDB779; --ginza:#F39700; --thread:#2C4E8D;
-  --key-tokyo:#1B2E55; --key-kyoto:#5E8C4E; --key-osaka:#6B3058;
+  --key-tokyo:#1B2E55; --key-kyoto:#44733F; --key-osaka:#6B3058;
   /* type: Mincho and Song for display, Futura for Latin labels and figures, system Hei for reading */
   --mincho:"Hiragino Mincho ProN","Songti SC","Yu Mincho","YuMincho","Source Han Serif SC","Noto Serif CJK SC","STSong","SimSun",serif;
   --song:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong","SimSun","Hiragino Mincho ProN",serif;
@@ -94,7 +94,7 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
 .stop__days{font:400 15px/1 var(--song)}
 .stop__days b{font:500 21px/1 var(--futura);margin-right:.2em}
 .stop__what{font:400 16px/1.2 var(--song);letter-spacing:.16em;color:var(--key)}
-.stop__where{display:block;margin-top:.5em;font-size:13px;line-height:1.6;color:var(--sumi-2)}
+.stop__where{display:block;margin-top:.5em;font-size:13px;line-height:1.6;color:var(--sumi-2);text-wrap:balance}
 .hop{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .7em;font-size:12.5px;line-height:1.5;color:var(--sumi-2)}
 .hop b{font:400 14px/1.4 var(--song);letter-spacing:.16em;color:var(--sumi)}
 .hero__lede{grid-column:1;grid-row:3;position:relative;margin-left:34%;max-width:31em}
@@ -107,13 +107,19 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
 .days{display:flex;align-items:flex-start}
 .days__g{flex:var(--n) 1 0;min-width:0}
 .days__cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(2px,.45vw,6px)}
-.days__cells li{height:clamp(38px,5.4vw,58px);border-radius:4px;background:var(--c);color:var(--ct);display:flex;align-items:flex-end;padding:0 0 6px 7px;font:500 11px/1 var(--futura);font-variant-numeric:tabular-nums}
+.days__cells li{min-width:0}
+.days__cells a{display:flex;flex-direction:column;height:104px;padding:9px 8px 10px;border-radius:5px;overflow:hidden;background:var(--c);color:var(--ct);transition:transform .5s var(--ease)}
+.days__cells a:hover{transform:translateY(-4px)}
+.days__cells b{font:500 16px/1 var(--futura);color:#fff}
+.days__cells time{margin-top:6px;font:400 10.5px/1.2 var(--hei);white-space:nowrap}
+.days__cells em{margin-top:auto;font:400 clamp(12.5px,1.2vw,14px)/1.4 var(--song);letter-spacing:.04em;color:#fff}
+.days__cells em span{display:block}
 .days__g--tokyo{--c:var(--key-tokyo);--ct:#B9C6DC}
-.days__g--kyoto{--c:var(--key-kyoto);--ct:#EAF3DF}
+.days__g--kyoto{--c:var(--key-kyoto);--ct:#F1F7E8}
 .days__g--osaka{--c:var(--key-osaka);--ct:#EBD3B0}
 .days__cap{margin-top:10px;display:flex;flex-wrap:wrap;gap:.1em .6em;align-items:baseline;font-size:13px;line-height:1.3;color:var(--sumi-2)}
 .days__cap b{font:400 17px/1 var(--mincho);color:var(--sumi);letter-spacing:.08em}
-.days__hop{flex:0 0 clamp(22px,3.6vw,48px);height:clamp(38px,5.4vw,58px);display:grid;place-items:center;-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;font:400 10.5px/1 var(--song);letter-spacing:.14em;color:var(--sumi-2)}
+.days__hop{flex:0 0 clamp(22px,3.6vw,48px);height:104px;display:grid;place-items:center;-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;font:400 10.5px/1 var(--song);letter-spacing:.14em;color:var(--sumi-2)}
 .notes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.6vw,56px);margin-top:clamp(36px,6vh,64px)}
 .notes3 dt{font:400 21px/1.2 var(--song);letter-spacing:.2em;margin-bottom:10px}
 .notes3 dd{font-size:15px;line-height:1.9;color:var(--sumi-2)}
@@ -149,38 +155,62 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
 .tip{margin-top:clamp(36px,6vh,64px);padding-top:clamp(22px,3.4vh,32px);border-top:1px solid var(--line)}
 .tip p{margin-top:6px}
 
-/* Tokyo: the Ginza Line */
-.gline{margin-top:clamp(30px,5vh,48px)}
-.gline__track{position:relative;height:124px;margin-inline:clamp(26px,4vw,48px)}
-.gline__track::before{content:"";position:absolute;left:0;right:0;top:50px;height:4px;border-radius:2px;background:var(--ginza)}
-.st{position:absolute;left:calc(var(--i) * 12.5%);top:52px;width:0;height:0}
-.st i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--ai);border:2.5px solid var(--ginza)}
-.st b,.st em{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap}
-.st b{top:16px;font:400 12px/1.2 var(--mincho);letter-spacing:.06em;color:var(--mute)}
-.st em{top:40px;font:400 12.5px/1.2 var(--hei);color:var(--yuki)}
-.st--key i{left:-8px;top:-8px;width:16px;height:16px;background:var(--yuki)}
-.st--key b,.st--home b{top:17px;font-size:15px;color:var(--yuki)}
-.st--home i{left:-8px;top:-8px;width:16px;height:16px;background:var(--akari);border-color:var(--ai);box-shadow:0 0 0 2.5px var(--akari)}
-.st--home em{color:var(--akari)}
-.span{position:absolute;top:0;height:32px;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;display:grid;justify-items:center;align-items:start}
-.span span{transform:translateY(-55%);background:var(--ai);padding:0 10px;font:500 12px/1 var(--futura);letter-spacing:.14em;color:var(--yuki)}
-.span--a{left:0;right:calc(25% + 12px)}
-.span--b{left:calc(75% + 12px);right:0}
+/* Tokyo: the Ginza Line as five stations. Each station draws the stretch of track that leaves it; --n is how many stations that stretch passes. */
+.gline{margin-top:clamp(34px,6vh,60px)}
+.gl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-top:62px;--gl:var(--ginza)}
+.gl li{position:relative;display:grid;justify-items:center;align-content:start;row-gap:4px;padding:28px 6px 0;text-align:center}
+.gl li:not(:last-child)::before,.gl li:not(:last-child)::after{content:"";position:absolute;top:6px;left:50%;width:100%;height:4px}
+.gl li:not(:last-child)::before{background:var(--gl)}
+.gl li:not(:last-child)::after{--t:calc(100% / (var(--n) + 1));background:radial-gradient(circle at 0 50%,var(--ai) 0 1.5px,transparent 2px) 0 0/var(--t) 100%,radial-gradient(circle at 100% 50%,var(--ai) 0 1.5px,transparent 2px) 0 0/var(--t) 100%}
+.gl i{position:absolute;z-index:1;top:0;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--yuki);border:2.5px solid var(--gl)}
+.gl b{font:400 17px/1.25 var(--mincho);letter-spacing:.06em}
+.gl li > span{font-size:12.5px;line-height:1.6;color:var(--mute)}
+.gl em{margin-top:2px;font:400 13px/1.3 var(--song);letter-spacing:.16em;color:var(--acc)}
+.gl .gl__home i{background:var(--akari);border-color:var(--ai);box-shadow:0 0 0 2.5px var(--akari)}
+.gl .gl__home > span{color:var(--akari)}
+.gl__br{position:absolute;left:50%;bottom:calc(100% - 8px);height:56px;margin-left:-1.5px;padding-left:17px;border-left:3px solid #F62E36;display:grid;align-content:start;justify-items:start;row-gap:2px;white-space:nowrap;text-align:left}
+.gl__br::before{content:"";position:absolute;left:-9px;top:-8px;width:15px;height:15px;border-radius:50%;background:var(--ai);border:2.5px solid #F62E36}
+.gl__br b{margin-top:-11px;font-size:16px}
+.gl__br small{font-size:12px;line-height:1.3;color:var(--mute)}
 .gline figcaption,.kmap figcaption,.umeda figcaption{margin-top:14px;font-size:13px;line-height:1.75;color:var(--mute)}
+.gline figcaption{margin-top:22px;max-width:46em}
 
-/* Tokyo: the two places */
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:clamp(40px,7vh,80px)}
-.spot{display:grid;grid-template-rows:auto 1fr;background:var(--ai-2);border:1px solid rgba(237,241,247,.08);border-radius:22px;overflow:hidden}
-.spot__art{position:relative;aspect-ratio:5/4;max-width:100%;background:radial-gradient(120% 95% at 50% 38%,#1E3053 0%,var(--ai-2) 72%)}
-.spot__art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.spot__body{padding:clamp(20px,2.6vw,32px)}
-.spot h3{display:flex;align-items:baseline;gap:.5em;font:400 clamp(30px,3.4vw,44px)/1.1 var(--mincho);letter-spacing:.06em}
-.spot h3 small{font:400 14px/1 var(--hei);letter-spacing:.14em;color:var(--mute)}
-.spot p{margin-top:14px;font-size:15.5px;color:var(--mute)}
+/* day by day: one row per day, and the thread ties a small knot at each */
+.dtag{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em .9em;color:var(--mute)}
+.dtag .k{position:absolute;left:0;top:50%}
+.dtag__n{font:400 15px/1 var(--song);letter-spacing:.16em;color:var(--acc)}
+.dtag__n b{margin-inline:.14em;font:500 22px/1 var(--futura);letter-spacing:0}
+.dtag time{font:500 12px/1 var(--futura);letter-spacing:.16em}
+.daylist{margin-top:clamp(40px,7vh,84px)}
+.daylist--ruled{border-bottom:1px solid var(--line)}
+.day{position:relative;scroll-margin-top:96px}
+.day--line{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:clamp(20px,4.4vw,68px);row-gap:14px;padding-block:clamp(24px,3.8vh,38px);border-top:1px solid var(--line)}
+.day--line h3{margin-top:12px;font:400 clamp(23px,2.5vw,32px)/1.35 var(--song);letter-spacing:.04em;text-wrap:balance}
+.day--line h3 span,.kday__head h3 span{display:inline-block}
+.day__body > p{max-width:36em;font-size:15.5px;color:var(--mute)}
+.day--art{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(22px,4.6vw,72px);row-gap:22px;align-items:center;padding-block:clamp(20px,4vh,46px)}
+.day--art:nth-of-type(odd){grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.day--art:nth-of-type(odd) .day__art{order:2}
+.day__art{position:relative;aspect-ratio:5/4;max-width:100%;border-radius:22px;overflow:hidden;border:1px solid rgba(237,241,247,.08);background:radial-gradient(120% 95% at 50% 38%,#1E3053 0%,var(--ai-2) 72%)}
+.day__art canvas,.day__art > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.day--art h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em .5em;margin-top:14px;font:400 clamp(34px,4.2vw,56px)/1.1 var(--mincho);letter-spacing:.06em}
+.day--art h3 small{font:400 14px/1.2 var(--hei);letter-spacing:.14em;color:var(--mute)}
+.day--art .day__body > p{margin-top:14px;max-width:32em}
 .facts{display:grid;gap:6px;margin-top:14px;font-size:14px;line-height:1.75}
 .facts div{display:grid;grid-template-columns:4.2em minmax(0,1fr);column-gap:10px}
 .facts dt{font:400 13px/1.95 var(--song);letter-spacing:.2em;color:var(--acc)}
 .facts dd{color:var(--mute)}
+.plan{gap:9px;font-size:15px;line-height:1.8}
+.plan dt{line-height:2.08}
+.day--line .day__body > .plan:first-child{margin-top:0}
+
+/* Tokyo: the four pictures. Asakusa's lantern, Shinjuku's signboards, Shibuya's crossing, Ginza's shopfronts. */
+.lantern text{font-family:var(--mincho);font-weight:700}
+.lantern__sway{transform-origin:250px 96px}
+.neon{position:absolute;inset:12% 7% 17% 7%}
+.neon::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(237,241,247,0) 45%,rgba(237,241,247,.08) 100%);-webkit-clip-path:polygon(0 100%,50% 45%,100% 100%);clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.neon i{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;border:1.5px solid var(--c);border-radius:3px;background:rgba(14,25,45,.55);box-shadow:0 0 var(--g) -1px var(--c),inset 0 0 calc(var(--g) * .6) -3px var(--c)}
+.neon b{display:block;width:56%;aspect-ratio:1;border-radius:1.5px;background:var(--c)}
 .facade{position:absolute;inset:15% 8% 15% 8%;display:flex;align-items:flex-end;gap:clamp(4px,.8vw,8px)}
 .facade::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-1px;height:1px;background:rgba(237,187,116,.55)}
 .facade__st{position:absolute;left:8%;bottom:5.5%;font:400 11px/1 var(--mincho);letter-spacing:.5em;color:var(--mute)}
@@ -228,7 +258,8 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
 .kmap .core{fill:var(--shu)}
 .kmap .pt text{font-size:13px}
 .kmap .pt .d{font:500 10.5px var(--futura);letter-spacing:.08em;fill:var(--sumi-2)}
-.kmap .pt.is-on .halo{transform:scale(1.9)}
+.kmap .pt .n{font:500 10.5px var(--futura);letter-spacing:0;fill:#fff}
+.kmap .pt.is-on .halo{transform:scale(1.5)}
 .kmap .pt.is-on text{font-weight:600}
 .kmap .home rect{fill:var(--sumi)}
 .kmap .home text,.kmap .sta text{font-size:12px}
@@ -239,7 +270,11 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
 .kmap a{cursor:pointer}
 .kyo__list .stay{margin-top:0;margin-bottom:clamp(20px,3vh,30px)}
 .place{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(14px,2vw,24px);padding-block:clamp(22px,3.4vh,34px);border-top:1px solid var(--line);scroll-margin-top:90px}
-.place .k{position:absolute;top:46px;left:0}
+.kday{scroll-margin-top:96px}
+.kday + .kday{margin-top:clamp(26px,4.4vh,46px)}
+.kday__head{padding-top:clamp(20px,3.2vh,30px);border-top:2px solid var(--sumi)}
+.kday__head h3{margin-top:12px;font:400 clamp(23px,2.5vw,32px)/1.35 var(--song);letter-spacing:.04em;text-wrap:balance}
+.kday__head .plan{margin-bottom:clamp(20px,3.2vh,30px)}
 .seal{display:grid;place-items:center;width:46px;height:46px;border:1.5px solid var(--shu);border-radius:5px;color:var(--shu);font:400 25px/1 var(--mincho);transform:rotate(-4deg);transition:background-color .5s,color .5s}
 .place.is-on .seal{background:var(--shu);color:var(--wakaba)}
 .place h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em .7em;font:400 clamp(26px,2.9vw,36px)/1.15 var(--mincho);letter-spacing:.05em}
@@ -304,7 +339,12 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
 
 /* ---------- motion ---------- */
 @keyframes settle{from{transform:translateY(22px)}to{transform:none}}
+@keyframes sway{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
+@keyframes flick{0%,38%,42%,46%,100%{opacity:1}40%,44%{opacity:.28}}
 @media (prefers-reduced-motion:no-preference){
+  .lantern__sway{animation:sway 5.5s ease-in-out infinite alternate}
+  .neon i.fl{animation:flick 7s steps(1,end) infinite}
+  .neon i.fl + i.fl,.neon i.fl ~ i.fl{animation-duration:9.5s;animation-delay:-3s}
   .js [data-reveal]{transform:translateY(28px);transition:transform 1.1s var(--ease)}
   .js [data-reveal].is-in{transform:none}
   .hero .stop,.hero .hop,.hero .mast,.hero__lede{animation:settle 1.2s var(--ease) both;animation-delay:calc(var(--n,0) * 90ms)}
@@ -312,6 +352,21 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* ---------- narrow ---------- */
+@media (max-width:980px){
+  .days{display:block}
+  .days__g{display:flex;flex-direction:column}
+  .days__cap{order:-1;margin:0 0 8px}
+  .days__cells{grid-template-columns:minmax(0,1fr);gap:4px}
+  .days__cells a{flex-direction:row;align-items:baseline;gap:14px;height:auto;padding:11px 14px}
+  .days__cells a:hover{transform:none}
+  .days__cells b{min-width:1.3em}
+  .days__cells time{margin-top:0;font-size:12px}
+  .days__cells em{margin:0 0 0 auto;font-size:15px;text-align:right}
+  .days__cells em span{display:inline}
+  .days__cells em span + span:not(.j)::before{content:" · "}
+  .days__hop{display:block;height:auto;padding:12px 14px;-webkit-writing-mode:horizontal-tb;writing-mode:horizontal-tb;font-size:12.5px}
+  .days__hop::before{content:"";display:inline-block;width:18px;height:1px;margin-right:10px;vertical-align:middle;background:currentColor}
+}
 @media (max-width:860px){
   .kyo,.osa{grid-template-columns:minmax(0,1fr)}
   .kmap{position:static;max-width:420px;margin-inline:auto}
@@ -324,14 +379,21 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
   .mast{grid-row:2}
   .stop--tokyo{--off:30%}.stop--kyoto{--off:15%}.stop--osaka{--off:0%}
   .hop--a{--off:24%}.hop--b{--off:9%}
-  .notes3,.duo,.versus,.again__cols{grid-template-columns:minmax(0,1fr)}
-  .st:not(.st--key):not(.st--home) b{display:none}
+  .notes3,.versus,.again__cols,.day--line,.day--art,.day--art:nth-of-type(odd){grid-template-columns:minmax(0,1fr)}
+  .day--art:nth-of-type(odd) .day__art{order:0}
+  .day__art{aspect-ratio:4/3}
+  .gl{grid-template-columns:minmax(0,1fr);padding-top:0}
+  .gl li{justify-items:start;row-gap:2px;padding:0 0 24px 36px;text-align:left}
+  .gl li:last-child{padding-bottom:0}
+  .gl i{top:2px;left:0;margin-left:0}
+  .gl li:not(:last-child)::before,.gl li:not(:last-child)::after{top:10px;left:6px;width:4px;height:100%}
+  .gl li:not(:last-child)::after{background:radial-gradient(circle at 50% 0,var(--ai) 0 1.5px,transparent 2px) 0 0/100% var(--t),radial-gradient(circle at 50% 100%,var(--ai) 0 1.5px,transparent 2px) 0 0/100% var(--t)}
+  .gl__br{display:none}
   .steps{grid-template-columns:minmax(0,1fr);gap:8px}
   .steps li{padding-top:7px}
   .steps li > span{font-size:13px;line-height:1.6}
   .window{aspect-ratio:16/10;max-height:32vh}
   .car__note{font-size:12.5px;line-height:1.6}
-  .spot__art{aspect-ratio:1/1}
 }
 @media (max-height:560px){
   .seam--dawn{height:auto;padding-block:40px}
@@ -368,40 +430,55 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
       <p><span lang="ja">東京・京都・大阪</span>　十二天</p>
     </div>
     <ol class="route" aria-label="路线">
-      <li class="stop stop--tokyo" style="--n:1"><a href="#tokyo"><i class="dot" data-knot="self"></i><span class="stop__txt"><span class="stop__name" lang="ja">東京</span><span class="stop__meta"><span class="stop__days"><b>5</b>天</span><span class="stop__what">现代都市</span></span><span class="stop__where">涩谷 · 银座</span></span></a></li>
+      <li class="stop stop--tokyo" style="--n:1"><a href="#tokyo"><i class="dot" data-knot="self"></i><span class="stop__txt"><span class="stop__name" lang="ja">東京</span><span class="stop__meta"><span class="stop__days"><b>5</b>天</span><span class="stop__what">现代都市</span></span><span class="stop__where">浅草寺 · 新宿 · 涩谷 · 银座</span></span></a></li>
       <li class="hop hop--a" style="--n:2"><b>新干线</b><span>窗外看到富士山</span></li>
-      <li class="stop stop--kyoto" style="--n:3"><a href="#kyoto"><i class="dot" data-knot="self"></i><span class="stop__txt"><span class="stop__name" lang="ja">京都</span><span class="stop__meta"><span class="stop__days"><b>3</b>天</span><span class="stop__what">庭院</span></span><span class="stop__where">清水寺 · 永观堂 · 伏见稻荷 · 三千院</span></span></a></li>
+      <li class="stop stop--kyoto" style="--n:3"><a href="#kyoto"><i class="dot" data-knot="self"></i><span class="stop__txt"><span class="stop__name" lang="ja">京都</span><span class="stop__meta"><span class="stop__days"><b>3</b>天</span><span class="stop__what">庭院</span></span><span class="stop__where">伏见稻荷 · 清水寺 · 永观堂 · 三千院</span></span></a></li>
       <li class="hop hop--b" style="--n:4"><b>打车</b><span>行李多</span></li>
-      <li class="stop stop--osaka" style="--n:5"><a href="#osaka"><i class="dot" data-knot="self"></i><span class="stop__txt"><span class="stop__name" lang="ja">大阪</span><span class="stop__meta"><span class="stop__days"><b>4</b>天</span><span class="stop__what">购物</span></span><span class="stop__where">梅田商圈 · 免税</span></span></a></li>
+      <li class="stop stop--osaka" style="--n:5"><a href="#osaka"><i class="dot" data-knot="self"></i><span class="stop__txt"><span class="stop__name" lang="ja">大阪</span><span class="stop__meta"><span class="stop__days"><b>4</b>天</span><span class="stop__what">购物</span></span><span class="stop__where">梅田 · 大阪城 · 心斋桥 · 道顿堀</span></span></a></li>
     </ol>
     <div class="hero__lede" style="--n:6">
       <i class="k" data-knot="gl"></i>
-      <p>十二天，一条线，三座城。前五天在东京看现代都市，中间三天在京都看庭院，最后四天在大阪购物。这一页是我走完之后整理的，写了怎么排、住哪里、怎么走，还有重来一次会换的做法。</p>
+      <p>十二天，一条线，三座城。前五天在东京看现代都市，中间三天在京都看庭院，最后四天在大阪购物。这一页是我走完之后整理的，写了每天去哪、住哪里、怎么走，还有重来一次会换的做法。</p>
       <p class="hero__by">高凯堃</p>
     </div>
   </div></div>
 </header>
 
-<section class="band glance" data-tone="light" data-nav="top" data-ink="#2C4E8D" aria-label="速览">
+<section class="band glance" data-tone="light" data-nav="top" data-ink="#2C4E8D" aria-label="行程一览">
   <div class="w"><div class="in">
     <div class="days">
       <div class="days__g days__g--tokyo" style="--n:5">
-        <ol class="days__cells" aria-label="第 1 到第 5 天"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li></ol>
+        <ol class="days__cells" aria-label="东京，第 1 到第 5 天">
+          <li><a href="#d1" aria-label="第 1 天，5 月 13 日周三，到达东京"><b>1</b><time datetime="2026-05-13">5.13 周三</time><em><span>到达</span></em></a></li>
+          <li><a href="#d2" aria-label="第 2 天，5 月 14 日周四，浅草寺"><b>2</b><time datetime="2026-05-14">5.14 周四</time><em><span>浅草寺</span></em></a></li>
+          <li><a href="#d3" aria-label="第 3 天，5 月 15 日周五，新宿"><b>3</b><time datetime="2026-05-15">5.15 周五</time><em><span>新宿</span></em></a></li>
+          <li><a href="#d4" aria-label="第 4 天，5 月 16 日周六，涩谷"><b>4</b><time datetime="2026-05-16">5.16 周六</time><em><span>涩谷</span></em></a></li>
+          <li><a href="#d5" aria-label="第 5 天，5 月 17 日周日，银座"><b>5</b><time datetime="2026-05-17">5.17 周日</time><em><span>银座</span></em></a></li>
+        </ol>
         <p class="days__cap"><b lang="ja">東京</b>5 天</p>
       </div>
       <p class="days__hop">新干线</p>
       <div class="days__g days__g--kyoto" style="--n:3">
-        <ol class="days__cells" aria-label="第 6 到第 8 天"><li>6</li><li>7</li><li>8</li></ol>
+        <ol class="days__cells" aria-label="京都，第 6 到第 8 天">
+          <li><a href="#d6" aria-label="第 6 天，5 月 18 日周一，伏见稻荷"><b>6</b><time datetime="2026-05-18">5.18 周一</time><em><span>伏见</span><span class="j">稻荷</span></em></a></li>
+          <li><a href="#d7" aria-label="第 7 天，5 月 19 日周二，清水寺和永观堂"><b>7</b><time datetime="2026-05-19">5.19 周二</time><em><span>清水寺</span><span>永观堂</span></em></a></li>
+          <li><a href="#d8" aria-label="第 8 天，5 月 20 日周三，三千院"><b>8</b><time datetime="2026-05-20">5.20 周三</time><em><span>三千院</span></em></a></li>
+        </ol>
         <p class="days__cap"><b lang="ja">京都</b>3 天</p>
       </div>
       <p class="days__hop">打车</p>
       <div class="days__g days__g--osaka" style="--n:4">
-        <ol class="days__cells" aria-label="第 9 到第 12 天"><li>9</li><li>10</li><li>11</li><li>12</li></ol>
+        <ol class="days__cells" aria-label="大阪，第 9 到第 12 天">
+          <li><a href="#d9" aria-label="第 9 天，5 月 21 日周四，到大阪，梅田"><b>9</b><time datetime="2026-05-21">5.21 周四</time><em><span>梅田</span></em></a></li>
+          <li><a href="#d10" aria-label="第 10 天，5 月 22 日周五，大阪城和道顿堀"><b>10</b><time datetime="2026-05-22">5.22 周五</time><em><span>大阪城</span><span>道顿堀</span></em></a></li>
+          <li><a href="#d11" aria-label="第 11 天，5 月 23 日周六，梅田"><b>11</b><time datetime="2026-05-23">5.23 周六</time><em><span>梅田</span></em></a></li>
+          <li><a href="#d12" aria-label="第 12 天，5 月 24 日周日，梅田"><b>12</b><time datetime="2026-05-24">5.24 周日</time><em><span>梅田</span></em></a></li>
+        </ol>
         <p class="days__cap"><b lang="ja">大阪</b>4 天</p>
       </div>
     </div>
     <dl class="notes3">
-      <div data-reveal><dt>顺序</dt><dd>从芝加哥飞到东京，最后从大阪飞上海。先都市，再庭院，最后购物，买的东西不用跟着再换城市。</dd></div>
+      <div data-reveal><dt>顺序</dt><dd>5 月 12 日从芝加哥起飞，13 日到东京，25 日从大阪飞上海。先都市，再庭院，最后购物，买的东西不用跟着再换城市。</dd></div>
       <div data-reveal><dt>住处</dt><dd>三家酒店离车站都近。东京的大仓在虎之门，京都的平松在乌丸御池，大阪的洲际和大阪站连着。</dd></div>
       <div data-reveal><dt>交通</dt><dd>城里全程看 Google Maps 坐地铁。东京到京都坐新干线。京都到大阪行李多，改成打车。</dd></div>
     </dl>
@@ -415,11 +492,11 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
   <div class="w"><div class="in">
     <header class="chap">
       <i class="k" data-knot="gl" data-node></i>
-      <p class="chap__no">DAY 1 — 5</p>
+      <p class="chap__no">DAY 1 — 5　·　05.13 — 05.17</p>
       <h2 class="chap__name" lang="ja">東京</h2>
       <p class="chap__tag">现代都市</p>
     </header>
-    <p class="lead">前五天在东京，看的是日本现代都市的一面。去了涩谷和银座，涩谷看路口，银座看橱窗。</p>
+    <p class="lead">前五天在东京，主要看日本现代都市的一面。到达那天不排行程，之后一天去一处：浅草寺、新宿、涩谷、银座。</p>
 
     <div class="stay" data-reveal>
       <span class="mark" aria-hidden="true">住</span>
@@ -429,38 +506,109 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
       </div>
     </div>
 
-    <figure class="gline" data-reveal aria-label="地铁银座线：虎之门到银座 2 站，虎之门到涩谷 6 站">
-      <div class="gline__track">
-        <span class="span span--a"><span>6 站</span></span>
-        <span class="span span--b"><span>2 站</span></span>
-        <span class="st st--key" style="--i:0"><i></i><b lang="ja">渋谷</b><em>涩谷</em></span>
-        <span class="st" style="--i:1"><i></i><b lang="ja">表参道</b></span>
-        <span class="st" style="--i:2"><i></i><b lang="ja">外苑前</b></span>
-        <span class="st" style="--i:3"><i></i><b lang="ja">青山一丁目</b></span>
-        <span class="st" style="--i:4"><i></i><b lang="ja">赤坂見附</b></span>
-        <span class="st" style="--i:5"><i></i><b lang="ja">溜池山王</b></span>
-        <span class="st st--home" style="--i:6"><i></i><b lang="ja">虎ノ門</b><em>酒店</em></span>
-        <span class="st" style="--i:7"><i></i><b lang="ja">新橋</b></span>
-        <span class="st st--key" style="--i:8"><i></i><b lang="ja">銀座</b><em>银座</em></span>
-      </div>
-      <figcaption>地铁银座线。从酒店走到虎之门站约 10 分钟，往一头坐 2 站、3 分钟到银座，往另一头坐 6 站、12 分钟到涩谷。</figcaption>
+    <figure class="gline" data-reveal aria-label="地铁银座线示意：从虎之门站往西 6 站到涩谷，往东 2 站到银座、12 站到浅草；去新宿在赤坂见附换丸之内线">
+      <ol class="gl">
+        <li style="--n:3"><i></i><b lang="ja">渋谷</b><span>涩谷 · 6 站 12 分钟</span><em>第 4 天</em></li>
+        <li style="--n:1"><i></i><b lang="ja">赤坂見附</b><span>在这里换丸之内线，5 站到新宿</span><em>第 3 天</em>
+          <div class="gl__br" aria-hidden="true"><b lang="ja">新宿</b><small>丸之内线 5 站</small></div></li>
+        <li class="gl__home" style="--n:1"><i></i><b lang="ja">虎ノ門</b><span>酒店 · 走到车站约 10 分钟</span></li>
+        <li style="--n:9"><i></i><b lang="ja">銀座</b><span>银座 · 2 站 3 分钟</span><em>第 5 天</em></li>
+        <li><i></i><b lang="ja">浅草</b><span>浅草寺 · 12 站约 22 分钟</span><em>第 2 天</em></li>
+      </ol>
+      <figcaption>东京这四天都从地铁银座线出发。涩谷是这条线西头的终点，浅草是东头的终点，线上的小点是中间经过的站。去新宿要换一次车：赤坂见附站的银座线和丸之内线在同一个站台，下车走到对面就是。</figcaption>
     </figure>
 
-    <div class="duo">
-      <article class="spot" data-reveal>
-        <div class="spot__art"><canvas id="scramble" role="img" aria-label="涩谷全向十字路口的示意动画：行人绿灯时，四个街角的人同时过街"></canvas></div>
-        <div class="spot__body">
-          <h3><span lang="ja">渋谷</span><small>涩谷</small></h3>
-          <p>站前的全向十字路口。行人绿灯一亮，四条斑马线和两条对角线同时放行，四面八方的人一起过街。</p>
-          <dl class="facts"><div><dt>位置</dt><dd>出涩谷站八公口就是。</dd></div></dl>
+    <div class="daylist">
+      <article class="day day--line" id="d1" data-reveal>
+        <header class="day__head">
+          <p class="dtag"><i class="k" data-knot="gl" data-node="sm"></i><span class="dtag__n">第 <b>1</b> 天</span><time datetime="2026-05-13">5.13 周三</time></p>
+          <h3><span>到东京，</span><span>不排行程</span></h3>
+        </header>
+        <div class="day__body">
+          <p>12 日从芝加哥起飞，过了日期变更线，落地已经是 13 日。进城，入住大仓，别的不安排。</p>
+          <dl class="facts plan"><div><dt>时差</dt><dd>东京比芝加哥早 14 个小时。到的当天就按东京的时间吃饭、睡觉。</dd></div></dl>
         </div>
       </article>
-      <article class="spot" data-reveal>
-        <div class="spot__art"><div class="facade" aria-hidden="true"></div><span class="facade__st" lang="ja" aria-hidden="true">中央通り</span></div>
-        <div class="spot__body">
-          <h3><span lang="ja">銀座</span><small>银座</small></h3>
+
+      <article class="day day--art" id="d2" data-reveal>
+        <div class="day__art">
+          <svg class="lantern" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="雷门和门下的大灯笼，示意图">
+            <defs>
+              <radialGradient id="lan-body" cx="50%" cy="44%" r="64%"><stop offset="0" stop-color="#E66A45"/><stop offset=".6" stop-color="#C8452B"/><stop offset="1" stop-color="#8C2A1C"/></radialGradient>
+              <clipPath id="lan-clip"><path d="M198 126C152 152 138 198 140 232C142 272 166 304 200 322H300C334 304 358 272 360 232C362 198 348 152 302 126Z"/></clipPath>
+            </defs>
+            <path d="M26 58Q250 26 474 58L474 72Q250 44 26 72Z" fill="#0A1222"/>
+            <rect x="52" y="70" width="396" height="24" fill="#7E281B"/>
+            <rect x="52" y="92" width="396" height="2.5" fill="#EDBB74" opacity=".5"/>
+            <rect x="62" y="94" width="36" height="306" fill="#963021"/>
+            <rect x="402" y="94" width="36" height="306" fill="#963021"/>
+            <rect x="62" y="94" width="9" height="306" opacity=".16"/>
+            <rect x="402" y="94" width="9" height="306" opacity=".16"/>
+            <g class="lantern__sway">
+              <rect x="245" y="94" width="10" height="14" fill="#1A1210"/>
+              <path d="M190 106H310V120Q310 128 302 128H198Q190 128 190 120Z" fill="#1A1210"/>
+              <rect x="196" y="111" width="108" height="3" fill="#EDBB74" opacity=".85"/>
+              <path d="M198 126C152 152 138 198 140 232C142 272 166 304 200 322H300C334 304 358 272 360 232C362 198 348 152 302 126Z" fill="url(#lan-body)"/>
+              <path clip-path="url(#lan-clip)" fill="none" stroke="#5E160D" stroke-opacity=".5" stroke-width="1.4" d="M130 142Q250 137 370 142M130 157Q250 153 370 157M130 172Q250 169 370 172M130 187Q250 185 370 187M130 202Q250 201 370 202M130 217Q250 216.6 370 217M130 232Q250 232.5 370 232M130 247Q250 248.4 370 247M130 262Q250 264.3 370 262M130 277Q250 280.2 370 277M130 292Q250 296 370 292M130 307Q250 312 370 307"/>
+              <text x="250" y="213" text-anchor="middle" font-size="76" fill="#1A1210">雷</text>
+              <text x="250" y="295" text-anchor="middle" font-size="76" fill="#1A1210">門</text>
+              <path d="M204 322H296V336Q296 344 288 344H212Q204 344 204 336Z" fill="#1A1210"/>
+              <rect x="212" y="330" width="76" height="4" fill="#EDBB74"/>
+              <path d="M230 344H270L264 356H236Z" fill="#C99A55"/>
+            </g>
+          </svg>
+        </div>
+        <div class="day__body">
+          <p class="dtag"><i class="k" data-knot="gl" data-node="sm"></i><span class="dtag__n">第 <b>2</b> 天</span><time datetime="2026-05-14">5.14 周四</time></p>
+          <h3><span lang="ja">浅草寺</span><small>雷门 · 仲见世</small></h3>
+          <p>东京最老的寺。从雷门的大灯笼底下进去，穿过仲见世商店街，尽头是本堂。</p>
+          <dl class="facts plan">
+            <div><dt>上午</dt><dd>趁早去。本堂 6:00 开门，不收门票。从北美飞过来，头两天容易醒得早，正好。</dd></div>
+            <div><dt>之后</dt><dd>仲见世的店开门比本堂晚，各家时间不一样。先拜本堂，往回走的时候再一家家逛。</dd></div>
+            <div><dt>去法</dt><dd>虎之门上银座线，往东 12 站到终点浅草，约 22 分钟，不换乘。出站走几分钟就到雷门。</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="day day--art" id="d3" data-reveal>
+        <div class="day__art" role="img" aria-label="新宿街边一块挨一块的霓虹招牌，示意图"><div class="neon" aria-hidden="true"></div><span class="facade__st" lang="ja" aria-hidden="true">靖国通り</span></div>
+        <div class="day__body">
+          <p class="dtag"><i class="k" data-knot="gl" data-node="sm"></i><span class="dtag__n">第 <b>3</b> 天</span><time datetime="2026-05-15">5.15 周五</time></p>
+          <h3><span lang="ja">新宿</span><small>东口 · 靖国通</small></h3>
+          <p>新宿站是全世界客流最大的车站。东口出来往北走几分钟是靖国通，马路对面是歌舞伎町，楼上的招牌一块挨着一块。</p>
+          <dl class="facts plan">
+            <div><dt>傍晚</dt><dd>天黑前后到。五月中旬东京 18:40 左右日落，招牌是一块块亮起来的。</dd></div>
+            <div><dt>高处</dt><dd>想从上面看，西口的都厅 45 层有展望室，高 202 米，不收门票。</dd></div>
+            <div><dt>去法</dt><dd>虎之门上银座线，往西 2 站到赤坂见附，在同一个站台的对面换丸之内线，再坐 5 站。全程约 15 分钟。</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="day day--art" id="d4" data-reveal>
+        <div class="day__art"><canvas id="scramble" role="img" aria-label="涩谷全向十字路口的示意动画：行人绿灯时，四个街角的人同时过街"></canvas></div>
+        <div class="day__body">
+          <p class="dtag"><i class="k" data-knot="gl" data-node="sm"></i><span class="dtag__n">第 <b>4</b> 天</span><time datetime="2026-05-16">5.16 周六</time></p>
+          <h3><span lang="ja">渋谷</span><small>涩谷 · 全向十字路口</small></h3>
+          <p>站前的全向十字路口。行人绿灯一亮，四条斑马线和两条对角线同时放行，四面八方的人一起过街。</p>
+          <dl class="facts plan">
+            <div><dt>傍晚</dt><dd>排在周六，挑人最多的时候去。天黑以后，路口四周楼上的大屏都亮着。</dd></div>
+            <div><dt>位置</dt><dd>出涩谷站八公口就是。</dd></div>
+            <div><dt>去法</dt><dd>虎之门上银座线，往西 6 站到终点涩谷，12 分钟。</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="day day--art" id="d5" data-reveal>
+        <div class="day__art"><div class="facade" aria-hidden="true"></div><span class="facade__st" lang="ja" aria-hidden="true">中央通り</span></div>
+        <div class="day__body">
+          <p class="dtag"><i class="k" data-knot="gl" data-node="sm"></i><span class="dtag__n">第 <b>5</b> 天</span><time datetime="2026-05-17">5.17 周日</time></p>
+          <h3><span lang="ja">銀座</span><small>银座 · 中央通</small></h3>
           <p>中央通两侧是百货和品牌旗舰店，一路都是橱窗。</p>
-          <dl class="facts"><div><dt>步行街</dt><dd>周六、周日和节假日的下午，中央通封路给行人走。4 到 9 月是 12:00–18:00，10 到 3 月到 17:00。</dd></div></dl>
+          <dl class="facts plan">
+            <div><dt>下午</dt><dd>排在周日。中午 12 点到傍晚 6 点，中央通封路给行人走，可以走在马路中间看两边的橱窗。周六和节假日也封，10 月到 3 月只到 17:00。</dd></div>
+            <div><dt>去法</dt><dd>虎之门上银座线，往东 2 站，3 分钟。</dd></div>
+            <div><dt>之后</dt><dd>四处里它离酒店最近，放在东京的最后一天。逛完回去收行李，第二天上午坐新干线。</dd></div>
+          </dl>
         </div>
       </article>
     </div>
@@ -483,7 +631,7 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
       <div class="car">
         <header class="car__head">
           <h2>窗外，富士山</h2>
-          <p class="eyebrow"><span lang="ja">東海道新幹線</span>　<span lang="ja">東京 → 京都</span></p>
+          <p class="eyebrow"><span>第 6 天 · 5.18 周一</span>　<span lang="ja">東海道新幹線</span>　<span lang="ja">東京 → 京都</span></p>
         </header>
         <div class="window">
           <canvas id="fuji" role="img" aria-label="新干线车窗外的风景示意动画：富士山从窗外经过"></canvas>
@@ -506,7 +654,7 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
   <div class="w"><div class="in">
     <header class="chap chap--r">
       <i class="k" data-knot="gr" data-node></i>
-      <p class="chap__no">DAY 6 — 8</p>
+      <p class="chap__no">DAY 6 — 8　·　05.18 — 05.20</p>
       <h2 class="chap__name" lang="ja">京都</h2>
       <p class="chap__tag">庭院</p>
     </header>
@@ -515,7 +663,7 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
     <div class="kyo">
       <figure class="kmap">
         <svg viewBox="0 0 380 600" role="img" aria-labelledby="kmap-title">
-          <title id="kmap-title">以酒店为圆心看京都这四处：清水寺约 3 公里，永观堂约 3.5 公里，伏见稻荷约 5 公里，三千院约 14 公里</title>
+          <title id="kmap-title">以酒店为圆心看京都这四处：第 6 天的伏见稻荷约 5 公里，第 7 天的清水寺约 3 公里、永观堂约 3.5 公里，第 8 天的三千院约 14 公里</title>
           <circle class="ring" cx="100" cy="400" r="150"/>
           <circle class="ring" cx="100" cy="400" r="300"/>
           <text class="ringlab" x="34" y="257">5 km</text>
@@ -523,19 +671,19 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
           <path class="river" d="M294 30 C282 90 258 158 236 214 C222 244 184 262 160 283 C148 296 141 312 140 330 C138 354 139 378 138 400 C137 424 132 446 127 466 C122 492 117 518 113 540"/>
           <text class="rlab" x="226" y="178" transform="rotate(-70 226 178)">高野川</text>
           <text class="rlab" x="106" y="524" text-anchor="end">鸭川</text>
+          <line class="spoke" x1="100" y1="400" x2="141" y2="540"/>
           <line class="spoke" x1="100" y1="400" x2="174" y2="448"/>
           <line class="spoke" x1="100" y1="400" x2="204" y2="383"/>
-          <line class="spoke" x1="100" y1="400" x2="141" y2="540"/>
           <line class="spoke" x1="100" y1="400" x2="310" y2="32"/>
-          <a href="#p-kiyomizu"><g class="pt" data-pt="kiyomizu"><circle class="halo" cx="174" cy="448" r="10"/><circle class="core" cx="174" cy="448" r="4.6"/><text x="189" y="446">清水寺</text><text class="d" x="189" y="460">约 3 km</text></g></a>
-          <a href="#p-eikando"><g class="pt" data-pt="eikando"><circle class="halo" cx="204" cy="383" r="10"/><circle class="core" cx="204" cy="383" r="4.6"/><text x="219" y="381">永观堂</text><text class="d" x="219" y="395">约 3.5 km</text></g></a>
-          <a href="#p-inari"><g class="pt" data-pt="inari"><circle class="halo" cx="141" cy="540" r="10"/><circle class="core" cx="141" cy="540" r="4.6"/><text x="156" y="538">伏见稻荷</text><text class="d" x="156" y="552">约 5 km</text></g></a>
-          <a href="#p-sanzenin"><g class="pt" data-pt="sanzenin"><circle class="halo" cx="310" cy="32" r="10"/><circle class="core" cx="310" cy="32" r="4.6"/><text x="324" y="30">三千院</text><text class="d" x="324" y="44">约 14 km</text></g></a>
+          <a href="#p-inari"><g class="pt" data-pt="inari"><circle class="halo" cx="141" cy="540" r="13"/><circle class="core" cx="141" cy="540" r="8.5"/><text class="n" x="141" y="543.7" text-anchor="middle">6</text><text x="159" y="538">伏见稻荷</text><text class="d" x="159" y="552">约 5 km</text></g></a>
+          <a href="#p-kiyomizu"><g class="pt" data-pt="kiyomizu"><circle class="halo" cx="174" cy="448" r="13"/><circle class="core" cx="174" cy="448" r="8.5"/><text class="n" x="174" y="451.7" text-anchor="middle">7</text><text x="192" y="446">清水寺</text><text class="d" x="192" y="460">约 3 km</text></g></a>
+          <a href="#p-eikando"><g class="pt" data-pt="eikando"><circle class="halo" cx="204" cy="383" r="13"/><circle class="core" cx="204" cy="383" r="8.5"/><text class="n" x="204" y="386.7" text-anchor="middle">7</text><text x="222" y="381">永观堂</text><text class="d" x="222" y="395">约 3.5 km</text></g></a>
+          <a href="#p-sanzenin"><g class="pt" data-pt="sanzenin"><circle class="halo" cx="310" cy="32" r="13"/><circle class="core" cx="310" cy="32" r="8.5"/><text class="n" x="310" y="35.7" text-anchor="middle">8</text><text x="327" y="30">三千院</text><text class="d" x="327" y="44">约 14 km</text></g></a>
           <g class="home"><rect x="94" y="394" width="12" height="12" transform="rotate(45 100 400)"/><text x="84" y="398" text-anchor="end">酒店</text><text class="d" x="84" y="412" text-anchor="end">乌丸御池</text></g>
           <g class="sta"><circle cx="103" cy="478" r="3.4"/><text x="93" y="482" text-anchor="end">京都站</text></g>
           <g class="north"><path d="M26 52 L26 26 M20 34 L26 26 L32 34"/><text x="26" y="66" text-anchor="middle">N</text></g>
         </svg>
-        <figcaption>按比例画的距离图。同心圆是到酒店的直线距离，三处在 5 公里以内，三千院在 14 公里外的大原。</figcaption>
+        <figcaption>按比例画的距离图。同心圆是到酒店的直线距离，圆点里的数字是第几天去。南边的伏见稻荷放在到京都那天，东山的清水寺和永观堂排在同一天，14 公里外大原的三千院单独一天。</figcaption>
       </figure>
 
       <div class="kyo__list">
@@ -547,57 +695,84 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
           </div>
         </div>
 
-        <article class="place" id="p-kiyomizu" data-place="kiyomizu" data-reveal>
-          <i class="k" data-knot="gr" data-node="sm"></i>
-          <span class="seal" lang="ja" aria-hidden="true">清</span>
-          <div>
-            <h3><span lang="ja">清水寺</span><small>约 3 KM</small></h3>
-            <p>搭在山坡上的木造舞台，底下是一整片树。五月去，脚下全是绿的。</p>
-            <dl class="facts">
-              <div><dt>去法</dt><dd>最近的地铁站是东西线东山站，从乌丸御池坐 3 站，出站再走约半小时。坐公交到五条坂或清水道更近，下车后上坡约 10 分钟。</dd></div>
-              <div><dt>开放</dt><dd>6:00 开门，五月到 18:00。门票 500 日元。</dd></div>
+        <section class="kday" id="d6">
+          <header class="kday__head" data-reveal>
+            <p class="dtag"><i class="k" data-knot="gr" data-node="sm"></i><span class="dtag__n">第 <b>6</b> 天</span><time datetime="2026-05-18">5.18 周一</time></p>
+            <h3><span>到京都，</span><span>下午去伏见稻荷</span></h3>
+            <dl class="facts plan">
+              <div><dt>上午</dt><dd>东京站坐新干线到京都站，约 2 小时 10 分。</dd></div>
+              <div><dt>到了</dt><dd>先坐地铁乌丸线，3 站到乌丸御池，去酒店放行李。</dd></div>
+              <div><dt>下午</dt><dd>去伏见稻荷。它全天开放，从京都站过去只要 5 分钟，到得晚也来得及，适合放在换城市的这一天。</dd></div>
             </dl>
-          </div>
-        </article>
+          </header>
+          <article class="place" id="p-inari" data-place="inari" data-reveal>
+            <span class="seal" lang="ja" aria-hidden="true">稲</span>
+            <div>
+              <h3><span lang="ja">伏見稲荷大社</span><small>约 5 KM</small></h3>
+              <p>千本鸟居。朱红色的鸟居一座接一座，顺着山路往上排。</p>
+              <dl class="facts">
+                <div><dt>去法</dt><dd>从乌丸御池坐地铁 3 站到京都站，换 JR 奈良线，5 分钟到稻荷站，出站就是。</dd></div>
+                <div><dt>开放</dt><dd>全天开放，不收门票。只看千本鸟居这一段约半小时，走完整座山要两三个小时。</dd></div>
+              </dl>
+            </div>
+          </article>
+        </section>
 
-        <article class="place" id="p-eikando" data-place="eikando" data-reveal>
-          <i class="k" data-knot="gr" data-node="sm"></i>
-          <span class="seal" lang="ja" aria-hidden="true">永</span>
-          <div>
-            <h3><span lang="ja">永観堂</span><small>约 3.5 KM</small></h3>
-            <p>京都有名的红叶寺，秋天人最多。五月是青枫，卧龙廊沿着山势一路往上。</p>
-            <dl class="facts">
-              <div><dt>去法</dt><dd>地铁东西线到蹴上站，走过去约 15 分钟。从乌丸御池上车，4 站，不用换乘。</dd></div>
-              <div><dt>开放</dt><dd>9:00–17:00，16:00 停止入场。门票 1,000 日元。</dd></div>
+        <section class="kday" id="d7">
+          <header class="kday__head" data-reveal>
+            <p class="dtag"><i class="k" data-knot="gr" data-node="sm"></i><span class="dtag__n">第 <b>7</b> 天</span><time datetime="2026-05-19">5.19 周二</time></p>
+            <h3><span>清水寺，</span><span>再去永观堂</span></h3>
+            <dl class="facts plan">
+              <div><dt>早上</dt><dd>先去清水寺。6:00 开门，越早人越少。</dd></div>
+              <div><dt>中间</dt><dd>两处都在东山这一侧。从清水寺走到地铁东山站约 35 分钟，坐 1 站到蹴上，再走约 15 分钟到永观堂。</dd></div>
+              <div><dt>午后</dt><dd>永观堂 16:00 停止入场，别拖到太晚。</dd></div>
             </dl>
-          </div>
-        </article>
+          </header>
+          <article class="place" id="p-kiyomizu" data-place="kiyomizu" data-reveal>
+            <span class="seal" lang="ja" aria-hidden="true">清</span>
+            <div>
+              <h3><span lang="ja">清水寺</span><small>约 3 KM</small></h3>
+              <p>搭在山坡上的木造舞台，底下是一整片树。五月去，脚下全是绿的。</p>
+              <dl class="facts">
+                <div><dt>去法</dt><dd>最近的地铁站是东西线东山站，从乌丸御池坐 3 站，出站再走约 35 分钟。坐公交到五条坂或清水道更近，下车后上坡约 10 分钟。</dd></div>
+                <div><dt>开放</dt><dd>6:00 开门，五月到 18:00。门票 500 日元。</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="place" id="p-eikando" data-place="eikando" data-reveal>
+            <span class="seal" lang="ja" aria-hidden="true">永</span>
+            <div>
+              <h3><span lang="ja">永観堂</span><small>约 3.5 KM</small></h3>
+              <p>京都有名的红叶寺，秋天人最多。五月是青枫，卧龙廊沿着山势一路往上。</p>
+              <dl class="facts">
+                <div><dt>去法</dt><dd>地铁东西线到蹴上站，走过去约 15 分钟。从乌丸御池上车，4 站，不用换乘。</dd></div>
+                <div><dt>开放</dt><dd>9:00–17:00，16:00 停止入场。门票 1,000 日元。</dd></div>
+              </dl>
+            </div>
+          </article>
+        </section>
 
-        <article class="place" id="p-inari" data-place="inari" data-reveal>
-          <i class="k" data-knot="gr" data-node="sm"></i>
-          <span class="seal" lang="ja" aria-hidden="true">稲</span>
-          <div>
-            <h3><span lang="ja">伏見稲荷大社</span><small>约 5 KM</small></h3>
-            <p>千本鸟居。朱红色的鸟居一座接一座，顺着山路往上排。</p>
-            <dl class="facts">
-              <div><dt>去法</dt><dd>从乌丸御池坐地铁 3 站到京都站，换 JR 奈良线，5 分钟到稻荷站，出站就是。</dd></div>
-              <div><dt>开放</dt><dd>全天开放，不收门票。只看千本鸟居这一段约半小时，走完整座山要两三个小时。</dd></div>
+        <section class="kday" id="d8">
+          <header class="kday__head" data-reveal>
+            <p class="dtag"><i class="k" data-knot="gr" data-node="sm"></i><span class="dtag__n">第 <b>8</b> 天</span><time datetime="2026-05-20">5.20 周三</time></p>
+            <h3><span>进山，</span><span>去大原的三千院</span></h3>
+            <dl class="facts plan">
+              <div><dt>上午</dt><dd>从乌丸御池出发，地铁换巴士，单程约 1 小时。四处里它最远，单独占一天。</dd></div>
+              <div><dt>下午</dt><dd>回市区，收拾行李，第二天去大阪。</dd></div>
             </dl>
-          </div>
-        </article>
-
-        <article class="place" id="p-sanzenin" data-place="sanzenin" data-reveal>
-          <i class="k" data-knot="gr" data-node="sm"></i>
-          <span class="seal" lang="ja" aria-hidden="true">三</span>
-          <div>
-            <h3><span lang="ja">三千院</span><small>约 14 KM</small></h3>
-            <p>在京都北边的大原，山里。杉树底下是整片的苔，小石地藏半埋在苔里。四处里它最远。</p>
-            <dl class="facts">
-              <div><dt>去法</dt><dd>地铁乌丸线坐 7 站到终点国际会馆，换京都巴士 19 路约 20 分钟到大原，下车再走约 10 分钟。</dd></div>
-              <div><dt>开放</dt><dd>9:00–17:00，门票 700 日元。单程约 1 小时，算上来回要留出大半天。</dd></div>
-            </dl>
-          </div>
-        </article>
+          </header>
+          <article class="place" id="p-sanzenin" data-place="sanzenin" data-reveal>
+            <span class="seal" lang="ja" aria-hidden="true">三</span>
+            <div>
+              <h3><span lang="ja">三千院</span><small>约 14 KM</small></h3>
+              <p>在京都北边的大原，山里。杉树底下是整片的苔，小石地藏半埋在苔里。</p>
+              <dl class="facts">
+                <div><dt>去法</dt><dd>地铁乌丸线坐 7 站到终点国际会馆，换京都巴士 19 路约 20 分钟到大原，下车再走约 10 分钟。</dd></div>
+                <div><dt>开放</dt><dd>9:00–17:00，门票 700 日元。算上来回要留出大半天。</dd></div>
+              </dl>
+            </div>
+          </article>
+        </section>
 
         <div class="tip" data-reveal>
           <span class="mark" aria-hidden="true">行</span>
@@ -612,7 +787,7 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
 <!-- ============ 京都 → 大阪 ============ -->
 <section class="band taxi" id="taxi" data-tone="light" data-nav="kyoto" aria-label="京都到大阪：打车">
   <div class="w"><div class="in">
-    <p class="eyebrow"><span lang="ja">京都 → 大阪</span></p>
+    <p class="eyebrow"><span>第 9 天 · 5.21 周四</span>　<span lang="ja">京都 → 大阪</span></p>
     <h2>行李多，这一段打车</h2>
     <p class="lead">城里一直坐地铁，东京到京都坐新干线，到这一段换成了打车。按导航该坐电车，但行李多，带着它们进站、上下车、出站再找酒店太费劲。</p>
     <div class="versus">
@@ -650,11 +825,11 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
   <div class="w"><div class="in">
     <header class="chap">
       <i class="k" data-knot="gl" data-node></i>
-      <p class="chap__no">DAY 9 — 12</p>
+      <p class="chap__no">DAY 9 — 12　·　05.21 — 05.24</p>
       <h2 class="chap__name" lang="ja">大阪</h2>
       <p class="chap__tag">购物</p>
     </header>
-    <p class="lead">最后四天在大阪，主要是购物。住梅田的洲际酒店，商圈就在楼下。</p>
+    <p class="lead">最后四天在大阪，主要是购物。住梅田的洲际酒店，商圈就在楼下。中间留一天出门，去大阪城、心斋桥和道顿堀。</p>
 
     <div class="osa">
       <div>
@@ -697,6 +872,73 @@ p,li,dd{overflow-wrap:break-word;line-break:strict}
           <p>购物放在最后一站。买的东西只用从酒店带到机场，不用再跟着换城市。</p>
         </div>
       </div>
+    </div>
+
+    <div class="daylist daylist--ruled">
+      <article class="day day--line" id="d9" data-reveal>
+        <header class="day__head">
+          <p class="dtag"><i class="k" data-knot="gl" data-node="sm"></i><span class="dtag__n">第 <b>9</b> 天</span><time datetime="2026-05-21">5.21 周四</time></p>
+          <h3><span>到大阪，</span><span>先逛楼下</span></h3>
+        </header>
+        <div class="day__body">
+          <dl class="facts plan">
+            <div><dt>路上</dt><dd>从京都的酒店打车过来，约 53 公里，一个多小时，在酒店门口下车。</dd></div>
+            <div><dt>到了</dt><dd>放下行李就下楼。酒店在 Grand Front Osaka 北馆楼上，南馆在隔壁，再往南是 JR 大阪站和两侧的 LUCUA。</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="day day--line" id="d10" data-reveal>
+        <header class="day__head">
+          <p class="dtag"><i class="k" data-knot="gl" data-node="sm"></i><span class="dtag__n">第 <b>10</b> 天</span><time datetime="2026-05-22">5.22 周五</time></p>
+          <h3><span>出门一天：</span><span>大阪城、</span><span>心斋桥、</span><span>道顿堀</span></h3>
+        </header>
+        <div class="day__body">
+          <dl class="facts plan">
+            <div><dt>上午</dt><dd>大阪城。从东梅田站坐谷町线，3 站到谷町四丁目，出站穿过公园走到天守阁。天守阁 9:00 开门，门票 1,200 日元。</dd></div>
+            <div><dt>下午</dt><dd>从公园东南角的森之宫站坐长堀鹤见绿地线，5 站到心斋桥。出站沿心斋桥筋商店街一路往南逛，约 580 米，尽头的戎桥下面就是道顿堀。</dd></div>
+            <div><dt>晚上</dt><dd>等天黑。五月下旬大阪 19:00 左右日落，道顿堀两岸的招牌亮起来再走。回程从难波坐御堂筋线，4 站到梅田。</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="day day--line" id="d11" data-reveal>
+        <header class="day__head">
+          <p class="dtag"><i class="k" data-knot="gl" data-node="sm"></i><span class="dtag__n">第 <b>11</b> 天</span><time datetime="2026-05-23">5.23 周六</time></p>
+          <h3><span>梅田，</span><span>逛百货</span></h3>
+        </header>
+        <div class="day__body">
+          <dl class="facts plan">
+            <div><dt>白天</dt><dd>阪急、阪神、大丸三家百货都在大阪站的东侧和南侧，从酒店走过去 10 分钟以内，都是 10:00 开门。</dd></div>
+            <div><dt>免税</dt><dd>想买的尽量在同一家店、同一天买齐，税前满 5,000 日元才能免税。百货里是各柜台先付含税价，当天拿小票和护照到免税柜台统一办，退的时候扣 1.55% 的手续费。</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="day day--line" id="d12" data-reveal>
+        <header class="day__head">
+          <p class="dtag"><i class="k" data-knot="gl" data-node="sm"></i><span class="dtag__n">第 <b>12</b> 天</span><time datetime="2026-05-24">5.24 周日</time></p>
+          <h3><span>最后一天：</span><span>补货，装箱</span></h3>
+        </header>
+        <div class="day__body">
+          <dl class="facts plan">
+            <div><dt>白天</dt><dd>把还缺的补齐。Grand Front Osaka 和 LUCUA 就在楼下，友都八喜开到晚上 10 点。</dd></div>
+            <div><dt>晚上</dt><dd>装箱。免税封袋里的消耗品不能拆，原样放进箱子带出境。</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="day day--line" id="d13" data-reveal>
+        <header class="day__head">
+          <p class="dtag"><i class="k" data-knot="gl" data-node="sm"></i><span class="dtag__n">返程</span><time datetime="2026-05-25">5.25 周一</time></p>
+          <h3>从大阪飞上海</h3>
+        </header>
+        <div class="day__body">
+          <dl class="facts plan">
+            <div><dt>机场</dt><dd>关西机场在大阪湾里的人工岛上。从大阪站坐 JR 特急 Haruka 约 50 分钟，坐关空快速约 70 分钟。</dd></div>
+          </dl>
+        </div>
+      </article>
     </div>
   </div></div>
   <i class="k k--abs" data-knot="gl" style="bottom:0"></i>
@@ -863,6 +1105,19 @@ if (fac) {
     }
     fac.appendChild(el);
   });
+}
+
+/* ---------- Shinjuku signboards, in one-point perspective ---------- */
+const neon = $('.neon');
+if (neon) {
+  const hue = ['#F27FA6', '#EDBB74', '#74B9F2', '#F0694C', '#8ADDB5'];
+  [.9, .7, .53, .39, .27, .17, .09].forEach((s, i) => [-1, 1].forEach(side => {
+    const el = D.createElement('i'), w = 1.8 + 7 * s;
+    el.style.cssText = '--x:' + (50 + side * 46 * s - w / 2).toFixed(2) + '%;--y:' + (45 - 42 * s).toFixed(2) + '%;--w:' + w.toFixed(2) + '%;--h:' + (72 * s).toFixed(2) + '%;--c:' + hue[(i * 2 + (side > 0 ? 3 : 0)) % 5] + ';--g:' + Math.round(6 + 16 * s) + 'px';
+    for (let k = Math.max(2, Math.round(s * 6)); k > 0; k--) el.appendChild(D.createElement('b'));
+    if ((i === 1 && side < 0) || (i === 3 && side > 0)) el.className = 'fl';
+    neon.appendChild(el);
+  }));
 }
 
 /* ---------- Shibuya scramble ---------- */
