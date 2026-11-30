@@ -8,13 +8,19 @@
 <meta property="og:title" content="高凯堃 · AI 产品作品集">
 <meta property="og:description" content="三个从痛点到上线与评测的产品项目，两段数据与评测驱动的科研。">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◎</text></svg>">
+<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b0c" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=6.0" media="screen">
+<link rel="stylesheet" href="print.css?v=6.0" media="print">
+<link rel="stylesheet" href="assets/noto-sans-sc.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="assets/noto-sans-sc.css"></noscript>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23111214'/%3E%3Cpath d='M7 20.5c4-10 8.4 3.4 12.4-5.4 2-4.4 4.2-3.2 5.6-1.6' fill='none' stroke='%23f4f3ef' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
 
 <nav class="nav"><div class="wrap">
-  <a class="brand" href="#top">高凯堃</a>
+  <a class="brand" href="#top"><svg class="ring" viewBox="0 0 20 20" aria-hidden="true"><circle class="t" cx="10" cy="10" r="8"/><circle class="p" cx="10" cy="10" r="8" pathLength="100"/></svg>高凯堃</a>
   <ul>
     <li><a href="#projects">项目</a></li>
     <li><a href="#research">科研</a></li>
@@ -26,10 +32,11 @@
 <main class="wrap" id="top">
 
 <header class="hero">
+  <div class="aura fx" aria-hidden="true"><canvas></canvas></div>
   <div class="hero-top">
     <div>
       <p class="eyebrow">AI 产品作品集</p>
-      <h1>高凯堃</h1>
+      <h1 aria-label="高凯堃"><span>高</span><span>凯</span><span>堃</span></h1>
       <div class="role-row">
         <p class="role">产品经理实习候选人</p>
         <p class="avail"><i aria-hidden="true"></i>立即到岗，可线下全职实习 6 个月</p>
@@ -70,7 +77,7 @@
 </header>
 
 <section id="projects">
-  <h2 class="sec-title">项目</h2>
+  <h2 class="sec-title" data-en="Projects">项目</h2>
   <p class="sec-sub">每个项目先说明目标用户、要解决的问题和衡量方式，再讲关键判断、方案和验证结果，完整过程见各项目的详情页。</p>
 
   <!-- Tuji -->
@@ -86,16 +93,18 @@
       <span><b>解决什么</b>行程出状况时怎么改：只动必要的那一段，改之前先看到代价</span>
       <span><b>怎么衡量</b>"去不了"时第一推荐方案的合理率（离线评测，现 83.6%）；改一次要几步（7 个入口中 6 个设计为 2 步内）</span>
     </div>
-    <div class="browser">
-      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">kaikungao.github.io/tuji-travel-planner · 北京 3 日示例</span></div>
-      <div class="screen" id="tuji-demo">
-        <img src="assets/tuji-plan-hd.jpg" alt="途迹行程页：砍掉一个景点之后的代价回执，右侧地图上圈出受影响的站点" width="1440" height="960">
-        <button type="button" class="demo-btn" data-src="https://kaikungao.github.io/tuji-travel-planner/" data-title="途迹 在线试用">直接试用：在这里打开线上应用</button>
+    <div class="stage">
+      <div class="browser">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">kaikungao.github.io/tuji-travel-planner · 北京 3 日示例</span></div>
+        <div class="screen" id="tuji-demo">
+          <img src="assets/tuji-plan-hd.jpg" alt="途迹行程页：砍掉一个景点之后的代价回执，右侧地图上圈出受影响的站点" width="1440" height="960">
+          <button type="button" class="demo-btn" data-src="https://kaikungao.github.io/tuji-travel-planner/" data-title="途迹 在线试用">直接试用：在这里打开线上应用</button>
+        </div>
       </div>
     </div>
     <p class="try-note"><span>点击后在窗口内加载真实应用，选一座城市、点"开始规划"生成行程，砍点看代价、"出状况了"换点、预案页都能试。</span><a href="https://kaikungao.github.io/tuji-travel-planner/" target="_blank" rel="noopener">新窗口打开 ↗</a></p>
     <div class="metrics">
-      <div class="metric"><b>72.5% → 83.6%</b><span>"去不了"时第一推荐方案的合理率，修复两类问题前后（269 个景点位次）</span></div>
+      <div class="metric"><b><span class="was">72.5% →</span> 83.6%</b><span>"去不了"时第一推荐方案的合理率，修复两类问题前后（269 个景点位次）</span></div>
       <div class="metric"><b>95.5%</b><span>修复后，前两个方案中至少一个合理</span></div>
       <div class="metric"><b>57%</b><span>原有四类预案对行中变更的覆盖率（203 篇小红书笔记人工归因），据此新增"到晚了"</span></div>
     </div>
@@ -103,10 +112,10 @@
       <span>标三档</span><i>→</i><span>排行程</span><i>→</i><span>备预案</span><i>→</i><span>只改一段</span><i>→</i><span>看代价</span>
     </div>
     <div class="grid4 rows">
-      <div class="cell"><b class="k">01 · 需求洞察收敛</b><strong>先弄清行程是被什么打乱的。</strong>行研显示，AI 给出具体酒店或航班后仍有 70.2% 的用户回 OTA 或官方 App 核实（环球旅讯 2026 下半年，n=3000）；人工归因 203 篇小红书"行程被打乱"笔记，旅途中改行程最多的是交通延误 52%、天气 37%、体力 20%。据此判断行程需要承载持续变化的出游意向，把产品重心收敛为降低单次行程修改成本；原有四类预案只覆盖 57% 的行中变更，于是新增"到晚了"，围绕到晚了、下雨、体力不足、景点去不了和排队五类状况，确定"主计划＋预案、局部重排、对比说明"的主路径。</div>
-      <div class="cell"><b class="k">02 · 计划分层策略</b><strong>必去是硬约束，用户意愿排在人气前面。</strong>为明确变更时优先保留哪些安排，把景点分为必去、可选、可放弃三档，必去是自动方案的硬约束。偏好在生成前的一页表单里录入：天数、节奏三档（决定每天排多少）、兴趣多选，同一页给景点标必去 / 可放弃。选了兴趣，命中的景点优先排入，权重比热度高一个量级；不填时按该城建议天数和适中节奏兜底，景点按综合热度（评分、携程点评数、小红书攻略提及率）排序。再按位置和开放时间排成逐日路线，按顺路程度与饮食偏好安排餐厅，形成用户可复核、可编辑的主计划。排程和预案全部用确定性算法，不用大模型生成路线：开放时间和路程要算准，生成的景点数据没法核验。</div>
-      <div class="cell"><b class="k">03 · 变更代价量化机制</b><strong>只重排没走的部分，改之前先看到代价。</strong>针对局部调整可能打乱后续安排的问题，设计换点、换天、删减和排队时限预案；用户声明状况后，按必去、可选、可放弃三档意愿给方案，冻结已走站点，只重排受影响当天的未执行部分，并展示游览取舍、时间与花费变化及后续冲突，支持确认与撤销；排队场景给出最晚进场 / 离开约束，让用户按代价决策。</div>
-      <div class="cell"><b class="k">04 · 离线验证迭代</b><strong>先定义什么算"合理"，再用评测找问题。</strong>三城测试发现部分必去点缺少合理替代后，把规则改为必去点优先换天、其他点再找替代；9 城 27 份行程的 269 个景点位次都有替代或换天方案，7 个改动入口中 6 个按设计 2 步内完成。再把"合理"定义为替代点的评分、人气和攻略档位不明显低于原点、不新增时间冲突、换天多走不超过 30 分钟：第一推荐方案合理率 72.5%，修复换天绕远、替代点冷门两类问题后 83.6%，前两个方案 95.5%；"到晚了"场景另行评测，75.6% → 85.8%。4 位同学按变更情境试用，共 50 次变更，单次改行程用时从 30 分钟降至 8 分钟，其中 43 次直接采用首选方案（86%）。</div>
+      <div class="cell"><b class="k">01 · 需求洞察收敛</b><strong>先弄清行程是被什么打乱的。</strong><span class="body">行研显示，AI 给出具体酒店或航班后仍有 70.2% 的用户回 OTA 或官方 App 核实（环球旅讯 2026 下半年，n=3000）；人工归因 203 篇小红书"行程被打乱"笔记，旅途中改行程最多的是交通延误 52%、天气 37%、体力 20%。据此判断行程需要承载持续变化的出游意向，把产品重心收敛为降低单次行程修改成本；原有四类预案只覆盖 57% 的行中变更，于是新增"到晚了"，围绕到晚了、下雨、体力不足、景点去不了和排队五类状况，确定"主计划＋预案、局部重排、对比说明"的主路径。</span></div>
+      <div class="cell"><b class="k">02 · 计划分层策略</b><strong>必去是硬约束，用户意愿排在人气前面。</strong><span class="body">为明确变更时优先保留哪些安排，把景点分为必去、可选、可放弃三档，必去是自动方案的硬约束。偏好在生成前的一页表单里录入：天数、节奏三档（决定每天排多少）、兴趣多选，同一页给景点标必去 / 可放弃。选了兴趣，命中的景点优先排入，权重比热度高一个量级；不填时按该城建议天数和适中节奏兜底，景点按综合热度（评分、携程点评数、小红书攻略提及率）排序。再按位置和开放时间排成逐日路线，按顺路程度与饮食偏好安排餐厅，形成用户可复核、可编辑的主计划。排程和预案全部用确定性算法，不用大模型生成路线：开放时间和路程要算准，生成的景点数据没法核验。</span></div>
+      <div class="cell"><b class="k">03 · 变更代价量化机制</b><strong>只重排没走的部分，改之前先看到代价。</strong><span class="body">针对局部调整可能打乱后续安排的问题，设计换点、换天、删减和排队时限预案；用户声明状况后，按必去、可选、可放弃三档意愿给方案，冻结已走站点，只重排受影响当天的未执行部分，并展示游览取舍、时间与花费变化及后续冲突，支持确认与撤销；排队场景给出最晚进场 / 离开约束，让用户按代价决策。</span></div>
+      <div class="cell"><b class="k">04 · 离线验证迭代</b><strong>先定义什么算"合理"，再用评测找问题。</strong><span class="body">三城测试发现部分必去点缺少合理替代后，把规则改为必去点优先换天、其他点再找替代；9 城 27 份行程的 269 个景点位次都有替代或换天方案，7 个改动入口中 6 个按设计 2 步内完成。再把"合理"定义为替代点的评分、人气和攻略档位不明显低于原点、不新增时间冲突、换天多走不超过 30 分钟：第一推荐方案合理率 72.5%，修复换天绕远、替代点冷门两类问题后 83.6%，前两个方案 95.5%；"到晚了"场景另行评测，75.6% → 85.8%。4 位同学按变更情境试用，共 50 次变更，单次改行程用时从 30 分钟降至 8 分钟，其中 43 次直接采用首选方案（86%）。</span></div>
     </div>
     <div class="links">
       <a class="more" href="projects/tuji.html">查看详情 →</a>
@@ -152,10 +161,10 @@
       <span>填体重和饭钱</span><i>→</i><span>拍一次菜单</span><i>→</i><span>每天看清单</span><i>→</i><span>点一下记上</span><i>→</i><span>花超提醒</span>
     </div>
     <div class="grid4 rows">
-      <div class="cell"><b class="k">01 · 需求调研收敛</b><strong>同一克蛋白，不同来源相差约 10 倍。</strong>针对预算有限的增肌学生难以判断哪顿饭更划算的问题，访谈 8 名高校健身房同学，并整理不同餐食来源的每克蛋白价格：鸡蛋约 9 分/g，食堂 25–50，外卖和快餐约 100，价格差约 10 倍。结合对薄荷健康等竞品的调研，把产品聚焦在"预算内选餐"，以用户改变选餐作为核心价值目标，并将每周记录餐次设为使用指标。</div>
-      <div class="cell"><b class="k">02 · 交互链路设计</b><strong>菜单拍一次，之后每天点一下。</strong>每顿拍照和录入成本高，用户难以持续记录，于是设计"常去门店菜单拍一次并复用 → 首页展示当日预算内候选 → 点选即记录"的主路径。候选从近 30 天餐食和已存菜单中筛选，按每克蛋白价格排序展示前 3 项；超预算时只提示、不拦截。对照薄荷健康实测，记常吃的一餐 3 步降到 1 步，记两样新食物 10 步降到 3 步。</div>
-      <div class="cell"><b class="k">03 · 估算分层策略</b><strong>能查表的不让模型猜；查不到的，先量清楚差多少。</strong>菜单缺少份量，精确的营养数值容易误导，所以蛋白只给区间并标注来源和置信度：命中官方营养表的菜品直接引用，52 种食材按食物成分表口径计算并给 ±25% 区间，其余由模型估算并标低置信度；预算、蛋白差额和每克蛋白价格由代码计算。评测按估算路径和真值来源分层，看每元蛋白克数的误差：命中官方表的 30 份订单平均 1%；表外 94 条（拿掉官方表的订单、包装食品标签、整张菜单走拍菜单路径）平均 21%、中位 16%，整体偏高，84% 的真值落在给出的区间内。</div>
-      <div class="cell"><b class="k">04 · 模型选型与试用反馈</b><strong>准确度相同，模型按速度选。</strong>同一份真值横评三档模型，接官方表后准确度相同，文字路径改用更快的 sonnet（2.8 秒对 6.5 秒）。4 名同学试用 9 天，3 人第 7 天仍在记录，3 人因清单改过选餐，每元蛋白克数提升 28%。</div>
+      <div class="cell"><b class="k">01 · 需求调研收敛</b><strong>同一克蛋白，不同来源相差约 10 倍。</strong><span class="body">针对预算有限的增肌学生难以判断哪顿饭更划算的问题，访谈 8 名高校健身房同学，并整理不同餐食来源的每克蛋白价格：鸡蛋约 9 分/g，食堂 25–50，外卖和快餐约 100，价格差约 10 倍。结合对薄荷健康等竞品的调研，把产品聚焦在"预算内选餐"，以用户改变选餐作为核心价值目标，并将每周记录餐次设为使用指标。</span></div>
+      <div class="cell"><b class="k">02 · 交互链路设计</b><strong>菜单拍一次，之后每天点一下。</strong><span class="body">每顿拍照和录入成本高，用户难以持续记录，于是设计"常去门店菜单拍一次并复用 → 首页展示当日预算内候选 → 点选即记录"的主路径。候选从近 30 天餐食和已存菜单中筛选，按每克蛋白价格排序展示前 3 项；超预算时只提示、不拦截。对照薄荷健康实测，记常吃的一餐 3 步降到 1 步，记两样新食物 10 步降到 3 步。</span></div>
+      <div class="cell"><b class="k">03 · 估算分层策略</b><strong>能查表的不让模型猜；查不到的，先量清楚差多少。</strong><span class="body">菜单缺少份量，精确的营养数值容易误导，所以蛋白只给区间并标注来源和置信度：命中官方营养表的菜品直接引用，52 种食材按食物成分表口径计算并给 ±25% 区间，其余由模型估算并标低置信度；预算、蛋白差额和每克蛋白价格由代码计算。评测按估算路径和真值来源分层，看每元蛋白克数的误差：命中官方表的 30 份订单平均 1%；表外 94 条（拿掉官方表的订单、包装食品标签、整张菜单走拍菜单路径）平均 21%、中位 16%，整体偏高，84% 的真值落在给出的区间内。</span></div>
+      <div class="cell"><b class="k">04 · 模型选型与试用反馈</b><strong>准确度相同，模型按速度选。</strong><span class="body">同一份真值横评三档模型，接官方表后准确度相同，文字路径改用更快的 sonnet（2.8 秒对 6.5 秒）。4 名同学试用 9 天，3 人第 7 天仍在记录，3 人因清单改过选餐，每元蛋白克数提升 28%。</span></div>
     </div>
     <div class="links">
       <a class="more" href="projects/protein-wallet.html">查看详情 →</a>
@@ -178,26 +187,28 @@
       <span><b>解决什么</b>这一笔谁该分说不清、钱不好开口要、账记不全算不清</span>
       <span><b>怎么衡量</b>录入解析通过率（7 个字段维度全对才算通过，现 97%）与单条成本（约 1.0 美分）；核账能查出多少埋设的问题（12 本构造账本 62 处，两遍 123 / 124）</span>
     </div>
-    <div class="browser">
-      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">tripsplit-app.pages.dev · 示例账本核账结果</span></div>
-      <div class="screen" id="tripsplit-demo">
-        <img src="assets/tripsplit-reconcile-hd.jpg" alt="TripSplit 桌面双栏：左侧账本，右侧核账结论、按严重度计数与可逐条确认的修改建议" width="1280" height="853">
-        <button type="button" class="demo-btn" data-src="https://tripsplit-app.pages.dev/" data-title="TripSplit 在线试用">直接试用：在这里打开线上应用</button>
+    <div class="stage">
+      <div class="browser">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">tripsplit-app.pages.dev · 示例账本核账结果</span></div>
+        <div class="screen" id="tripsplit-demo">
+          <img src="assets/tripsplit-reconcile-hd.jpg" alt="TripSplit 桌面双栏：左侧账本，右侧核账结论、按严重度计数与可逐条确认的修改建议" width="1280" height="853">
+          <button type="button" class="demo-btn" data-src="https://tripsplit-app.pages.dev/" data-title="TripSplit 在线试用">直接试用：在这里打开线上应用</button>
+        </div>
       </div>
     </div>
     <p class="try-note"><span>点击后在窗口内加载真实应用，自带一本埋了 4 处问题的示例账本：在「录入」写一句"阿强付的火锅 412，大家 AA"，再到「核账」点开始核账，看它如何引用证据并给出修改预览。</span><a href="https://tripsplit-app.pages.dev/" target="_blank" rel="noopener">新窗口打开 ↗</a></p>
     <div class="metrics">
-      <div class="metric"><b>90% → 97%</b><span>录入解析通过率，补全"请客"规则前后（100 例构造评测集）</span></div>
-      <div class="metric"><b>7 → 12 / 12</b><span>12 本构造账本的结算正确数，补上"某人算两份"前后；同样的话直接发给 Sonnet 对话是 11 / 12</span></div>
+      <div class="metric"><b><span class="was">90% →</span> 97%</b><span>录入解析通过率，补全"请客"规则前后（100 例构造评测集）</span></div>
+      <div class="metric"><b><span class="was">7 →</span> 12 / 12</b><span>12 本构造账本的结算正确数，补上"某人算两份"前后；同样的话直接发给 Sonnet 对话是 11 / 12</span></div>
       <div class="metric"><b>123 / 124</b><span>核账在 62 处埋设问题上两遍的查出数；纯规则只有 23 / 62</span></div>
     </div>
     <div class="flow">
       <span>创建旅行</span><i>→</i><span>消费录入</span><i>→</i><span>账本管理</span><i>→</i><span>核账</span><i>→</i><span>结算</span>
     </div>
     <div class="grid4 rows">
-      <div class="cell"><b class="k">01 · 问题拆解判断</b><strong>用户说得最多的不是算账，是这一笔谁该分。</strong>人工归类 188 篇小红书结伴出行分钱笔记：用户自述的 50 篇里，最多的是分摊规则 44%（这笔谁该分）和人情 40%（钱不好开口要），记录与计算核对各 18%。据此判断产品不能只解决末端的分账计算，而要覆盖旅中录入、分摊规则、结算前核账、最终结算和还款跟踪，主链路是"录入 → 账本 → 核账 → 结算"。</div>
-      <div class="cell"><b class="k">02 · 产品策略与 Agent 取舍</b><strong>模型给判断、代码做算术、用户做决定。</strong>针对旅途中记账操作繁琐、AI 误写影响账目可信度的问题：一句话录入，解析平均 2 秒，按字段置信度决定自动入账、追问或待补全；核账先做成只读工具的 Agent，对照评测发现固定流程查出的一样多（123 / 124）且成本低约 20%，于是改为固定流程，结论附证据，改账先展示字段差异、由用户确认。</div>
-      <div class="cell"><b class="k">03 · 评测、对照与迭代</b><strong>强模型对话也能算对账，差异点不在算术。</strong>围绕录入解析建立决策、金额、付款人、参与人、分类、请客、币种 7 个维度的评测；一期发现"请客"语义是高频 bad case（基线失败的 10 例中占 5 例），定位到提示词只覆盖显式说法，补全后在 100 例评测集上通过率由 90% 提升到 97%（金额、付款人、参与人全对），原有 20 例无回退；通过率相当的前提下由 opus 换为 sonnet，单条成本降低约 55%。再对照"把同样的话直接发给通用 AI 对话并让它结算"（12 本构造账本、302 句）：Sonnet、DeepSeek 等强模型基本能算对（11 / 12、跑完的 5 / 5），小模型 Haiku 错 5 / 12；产品首轮只对 7 / 12，暴露出录入不支持"某人算两份"，补上后 12 / 12，另写 14 句新说法全过。差异点由此从"算得准"收敛到多人共用一本账、逐笔留原话可核对。在一次 3 人 4 天的真实出行中使用，21 笔账 5 分钟内完成结算，较手动整理缩短 39%。</div>
+      <div class="cell"><b class="k">01 · 问题拆解判断</b><strong>用户说得最多的不是算账，是这一笔谁该分。</strong><span class="body">人工归类 188 篇小红书结伴出行分钱笔记：用户自述的 50 篇里，最多的是分摊规则 44%（这笔谁该分）和人情 40%（钱不好开口要），记录与计算核对各 18%。据此判断产品不能只解决末端的分账计算，而要覆盖旅中录入、分摊规则、结算前核账、最终结算和还款跟踪，主链路是"录入 → 账本 → 核账 → 结算"。</span></div>
+      <div class="cell"><b class="k">02 · 产品策略与 Agent 取舍</b><strong>模型给判断、代码做算术、用户做决定。</strong><span class="body">针对旅途中记账操作繁琐、AI 误写影响账目可信度的问题：一句话录入，解析平均 2 秒，按字段置信度决定自动入账、追问或待补全；核账先做成只读工具的 Agent，对照评测发现固定流程查出的一样多（123 / 124）且成本低约 20%，于是改为固定流程，结论附证据，改账先展示字段差异、由用户确认。</span></div>
+      <div class="cell"><b class="k">03 · 评测、对照与迭代</b><strong>强模型对话也能算对账，差异点不在算术。</strong><span class="body">围绕录入解析建立决策、金额、付款人、参与人、分类、请客、币种 7 个维度的评测；一期发现"请客"语义是高频 bad case（基线失败的 10 例中占 5 例），定位到提示词只覆盖显式说法，补全后在 100 例评测集上通过率由 90% 提升到 97%（金额、付款人、参与人全对），原有 20 例无回退；通过率相当的前提下由 opus 换为 sonnet，单条成本降低约 55%。再对照"把同样的话直接发给通用 AI 对话并让它结算"（12 本构造账本、302 句）：Sonnet、DeepSeek 等强模型基本能算对（11 / 12、跑完的 5 / 5），小模型 Haiku 错 5 / 12；产品首轮只对 7 / 12，暴露出录入不支持"某人算两份"，补上后 12 / 12，另写 14 句新说法全过。差异点由此从"算得准"收敛到多人共用一本账、逐笔留原话可核对。在一次 3 人 4 天的真实出行中使用，21 笔账 5 分钟内完成结算，较手动整理缩短 39%。</span></div>
     </div>
     <div class="links">
       <a class="more" href="projects/tripsplit.html">查看详情 →</a>
@@ -209,7 +220,7 @@
 </section>
 
 <section id="research">
-  <h2 class="sec-title">科研</h2>
+  <h2 class="sec-title" data-en="Research">科研</h2>
   <p class="sec-sub">两段数据驱动的研究：一段关于 LLM 信号的边界，一段关于传统机器学习的特征与模型选择。</p>
   <article class="card research">
     <header>
@@ -249,7 +260,7 @@
 </section>
 
 <section id="skills">
-  <h2 class="sec-title">技能与工具</h2>
+  <h2 class="sec-title" data-en="Skills &amp; Tools">技能与工具</h2>
   <div class="skills">
     <div class="skill"><b class="k">产品</b><div class="tags"><span>用户调研</span><span>需求分析</span><span>竞品分析</span><span>PRD 撰写</span><span>指标体系与埋点</span><span>Prompt 设计</span><span>LLM 评测方案</span></div></div>
     <div class="skill"><b class="k">AI 与原型工具</b><div class="tags"><span>Claude Code</span><span>Codex</span><span>Anthropic API</span><span>结构化输出</span><span>Figma</span><span>Axure</span><span>墨刀</span></div></div>
@@ -259,7 +270,7 @@
 </section>
 
 <section id="way">
-  <h2 class="sec-title">工作方式</h2>
+  <h2 class="sec-title" data-en="How I work">工作方式</h2>
   <div class="ways">
     <div class="cell"><b class="k">用 Claude Code 构建</b>三个项目的大部分代码由 Claude Code 生成。我负责问题定义、PRD、评测设计、范围取舍与验收；每一项取舍都有明确的理由和记录。</div>
     <div class="cell"><b class="k">先写验收标准，再用实测检验</b>开发前在 PRD 里写明验收标准，评测前先把"通过""合理"定义清楚，做完用实测检验。TripSplit 的 19 条验收标准与 100 例录入评测集、途迹 27 份行程 269 个景点位次的重排合理率评测、蛋白钱包 30 份官方真值订单的估算准确度测试，都是这样做的。</div>
@@ -270,22 +281,10 @@
 
 <footer class="wrap">
   © 2026 高凯堃
+  <a class="top fx" href="#top">回到顶部 ↑</a>
 </footer>
 
 </main>
-<script>
-  // Load the live demo only on request: the app focuses its first input on load,
-  // which would otherwise scroll the whole page down to the phone frame.
-  document.querySelectorAll('.demo-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var frame = btn.parentElement;
-      var iframe = document.createElement('iframe');
-      iframe.src = btn.dataset.src;
-      iframe.title = btn.dataset.title || '在线演示';
-      frame.innerHTML = '';
-      frame.appendChild(iframe);
-    });
-  });
-</script>
+<script src="app.js?v=6.0" defer></script>
 </body>
 </html>

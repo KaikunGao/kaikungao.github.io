@@ -5,21 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>途迹 Tuji Travel · 项目详情</title>
 <meta name="description" content="途迹 Tuji Travel 的项目背景、需求洞察、需求优先级、方案产出、开发上线、重排合理率评测与结果。">
-<link rel="stylesheet" href="../styles.css">
+<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b0c" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css?v=6.0" media="screen">
+<link rel="stylesheet" href="../print.css?v=6.0" media="print">
+<link rel="stylesheet" href="../assets/noto-sans-sc.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="../assets/noto-sans-sc.css"></noscript>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23111214'/%3E%3Cpath d='M7 20.5c4-10 8.4 3.4 12.4-5.4 2-4.4 4.2-3.2 5.6-1.6' fill='none' stroke='%23f4f3ef' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
-<nav class="nav"><div class="wrap"><a class="brand" href="../index.html">高凯堃</a><ul><li><a href="../index.html#projects">项目</a></li><li><a href="../index.html#research">科研</a></li><li><a href="../index.html#way">工作方式</a></li></ul></div></nav>
-<main class="wrap detail">
+<div class="aura fx" aria-hidden="true"><canvas></canvas></div>
+<nav class="nav"><div class="wrap"><a class="brand" href="../index.html"><svg class="ring" viewBox="0 0 20 20" aria-hidden="true"><circle class="t" cx="10" cy="10" r="8"/><circle class="p" cx="10" cy="10" r="8" pathLength="100"/></svg>高凯堃</a><ul><li><a href="../index.html#projects">项目</a></li><li><a href="../index.html#research">科研</a></li><li><a href="../index.html#way">工作方式</a></li></ul></div></nav>
+<main class="wrap detail" id="top">
 <a class="back" href="../index.html#projects">← 返回作品集</a>
 <h1>途迹 Tuji Travel</h1>
 <p class="meta">旅行行程变更工具 · 个人项目，产品设计与独立开发 · 2026.09 — 2026.10 · <a href="https://kaikungao.github.io/tuji-travel-planner/" target="_blank" rel="noopener">线上产品</a> · <a href="https://github.com/KaikunGao/tuji-travel-planner" target="_blank" rel="noopener">GitHub</a></p>
 <p class="lead">先标必去、可选、可放弃，途迹排出逐日行程，并把到晚了、下雨、走不动、排队时的预案提前算好；路上出了状况，只改受影响的那一段，代价算给你看。无需注册，行程保存在自己的浏览器里。</p>
 <div class="metrics">
-  <div class="metric"><b>72.5% → 83.6%</b><span>"去不了"时第一推荐方案的合理率，修复两类问题前后（269 个景点位次）</span></div>
+  <div class="metric"><b><span class="was">72.5% →</span> 83.6%</b><span>"去不了"时第一推荐方案的合理率，修复两类问题前后（269 个景点位次）</span></div>
   <div class="metric"><b>95.5%</b><span>修复后，前两个方案中至少一个合理</span></div>
   <div class="metric"><b>57%</b><span>原有四类预案对行中变更的覆盖率（203 篇小红书笔记人工归因），据此新增"到晚了"</span></div>
 </div>
-<div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">kaikungao.github.io/tuji-travel-planner · 北京 3 日示例</span></div><div class="screen"><img src="../assets/tuji-plan-hd.jpg" alt="途迹行程页：砍掉一个景点之后的代价回执，右侧地图上圈出受影响的站点" width="1600" height="1067"><button type="button" class="demo-btn" data-src="https://kaikungao.github.io/tuji-travel-planner/" data-title="途迹 在线试用">直接试用：在这里打开线上应用</button></div></div>
+<div class="stage"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">kaikungao.github.io/tuji-travel-planner · 北京 3 日示例</span></div><div class="screen"><img src="../assets/tuji-plan-hd.jpg" alt="途迹行程页：砍掉一个景点之后的代价回执，右侧地图上圈出受影响的站点" width="1600" height="1067"><button type="button" class="demo-btn" data-src="https://kaikungao.github.io/tuji-travel-planner/" data-title="途迹 在线试用">直接试用：在这里打开线上应用</button></div></div></div>
 <p class="try-note"><span>点击后在窗口内加载真实应用，可直接生成行程，试试砍点、换点和预案。</span><a href="https://kaikungao.github.io/tuji-travel-planner/" target="_blank" rel="noopener">新窗口打开 ↗</a></p>
 <div class="shots cap two"><figure><img src="../assets/tuji-home-hd.jpg" alt="途迹首页" width="1600" height="1067"><figcaption>首页：一句话承诺"计划赶不上变化，行程改一下就好"；9 座内置城市。</figcaption></figure><figure><img src="../assets/tuji-backup-hd.jpg" alt="途迹预案页" width="1600" height="1067"><figcaption>预案页：到晚了、下雨、走不动了、某个点去不了、排队太久，每种状况都列出方案和代价，一键采用。</figcaption></figure></div>
 <div class="toc"><a href="#bg">项目背景</a><a href="#pain">需求洞察</a><a href="#priority">需求与优先级</a><a href="#solution">方案产出</a><a href="#ship">开发上线与验证</a><a href="#eval">离线评测</a><a href="#result">结果与迭代</a><a href="#stack">技术</a></div>
@@ -147,15 +155,7 @@
 <p>Vite 8、React 19、TypeScript、Tailwind CSS 4、Leaflet 地图（高德底图，已做坐标转换）、dnd-kit 拖拽、lz-string 分享编码；GitHub Actions + GitHub Pages 部署。借助 Claude Code 独立完成全栈开发。</p>
 <p><a class="back" href="../index.html#projects">← 返回作品集</a></p>
 </main>
-<footer class="wrap">© 2026 高凯堃</footer>
-<script>
-  document.querySelectorAll('.demo-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var frame = btn.parentElement, iframe = document.createElement('iframe');
-      iframe.src = btn.dataset.src; iframe.title = btn.dataset.title || '在线演示';
-      frame.innerHTML = ''; frame.appendChild(iframe);
-    });
-  });
-</script>
+<footer class="wrap">© 2026 高凯堃 <a class="top fx" href="#top">回到顶部 ↑</a></footer>
+<script src="../app.js?v=6.0" defer></script>
 </body>
 </html>

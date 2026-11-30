@@ -5,21 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>旅游分账助手 TripSplit · 项目详情</title>
 <meta name="description" content="旅游分账助手 TripSplit 的项目背景、痛点拆解、需求优先级、多模态录入与核账方案、开发上线、评测结果与第二期迭代。">
-<link rel="stylesheet" href="../styles.css">
+<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b0c" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css?v=6.0" media="screen">
+<link rel="stylesheet" href="../print.css?v=6.0" media="print">
+<link rel="stylesheet" href="../assets/noto-sans-sc.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="../assets/noto-sans-sc.css"></noscript>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23111214'/%3E%3Cpath d='M7 20.5c4-10 8.4 3.4 12.4-5.4 2-4.4 4.2-3.2 5.6-1.6' fill='none' stroke='%23f4f3ef' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
-<nav class="nav"><div class="wrap"><a class="brand" href="../index.html">高凯堃</a><ul><li><a href="../index.html#projects">项目</a></li><li><a href="../index.html#research">科研</a></li><li><a href="../index.html#way">工作方式</a></li></ul></div></nav>
-<main class="wrap detail">
+<div class="aura fx" aria-hidden="true"><canvas></canvas></div>
+<nav class="nav"><div class="wrap"><a class="brand" href="../index.html"><svg class="ring" viewBox="0 0 20 20" aria-hidden="true"><circle class="t" cx="10" cy="10" r="8"/><circle class="p" cx="10" cy="10" r="8" pathLength="100"/></svg>高凯堃</a><ul><li><a href="../index.html#projects">项目</a></li><li><a href="../index.html#research">科研</a></li><li><a href="../index.html#way">工作方式</a></li></ul></div></nav>
+<main class="wrap detail" id="top">
 <a class="back" href="../index.html#projects">← 返回作品集</a>
 <h1>旅游分账助手 TripSplit</h1>
 <p class="meta">AA 记账与核账工具 · 个人项目，产品设计与独立开发 · 2026.06 — 2026.07 · <a href="https://tripsplit-app.pages.dev/" target="_blank" rel="noopener">线上产品</a> · <a href="https://github.com/KaikunGao/tripsplit" target="_blank" rel="noopener">GitHub</a></p>
 <p class="lead">一句话、一张支付截图或一段语音就能记一笔；核账只读不写，查重、查漏、查异常，修改建议逐条由用户确认；最后给出最少转账的结算方案。开启云同步后，同行的人各自用手机记账，账目实时合并。</p>
 <div class="metrics">
-  <div class="metric"><b>90% → 97%</b><span>录入解析通过率，补全"请客"规则前后（100 例构造评测集）</span></div>
+  <div class="metric"><b><span class="was">90% →</span> 97%</b><span>录入解析通过率，补全"请客"规则前后（100 例构造评测集）</span></div>
   <div class="metric"><b>约 1.0 美分</b><span>sonnet 的录入单条成本，opus 约 2.2 美分，通过率相当</span></div>
   <div class="metric"><b>123 / 124</b><span>核账在 62 处埋设问题上两遍的查出数；纯规则只有 23 / 62</span></div>
 </div>
-<div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">tripsplit-app.pages.dev · 示例账本核账结果</span></div><div class="screen"><img src="../assets/tripsplit-reconcile-hd.jpg" alt="TripSplit 桌面双栏：左侧账本，右侧核账结论与修改建议" width="1280" height="853"><button type="button" class="demo-btn" data-src="https://tripsplit-app.pages.dev/" data-title="TripSplit 在线试用">直接试用：在这里打开线上应用</button></div></div>
+<div class="stage"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">tripsplit-app.pages.dev · 示例账本核账结果</span></div><div class="screen"><img src="../assets/tripsplit-reconcile-hd.jpg" alt="TripSplit 桌面双栏：左侧账本，右侧核账结论与修改建议" width="1280" height="853"><button type="button" class="demo-btn" data-src="https://tripsplit-app.pages.dev/" data-title="TripSplit 在线试用">直接试用：在这里打开线上应用</button></div></div></div>
 <p class="try-note"><span>点击后在窗口内加载真实应用，自带一本埋了 4 处问题的示例账本。</span><a href="https://tripsplit-app.pages.dev/" target="_blank" rel="noopener">新窗口打开 ↗</a></p>
 <div class="shots cap two"><figure><img src="../assets/tripsplit-entry-hd.jpg" alt="TripSplit 录入页" width="1280" height="853"><figcaption>录入页：文字 / 截图 / 语音三种方式，解析后按置信度自动入账或追问；下方是批量导入（多张截图、支付宝微信账单、订单文本）。</figcaption></figure><figure><img src="../assets/tripsplit-settle-hd.jpg" alt="TripSplit 结算页" width="1280" height="853"><figcaption>结算页：每人已垫付 / 应分摊 / 净额，最少转账方案可逐笔标记已转，全部结清后锁定账本；账本有改动时提示先核账。</figcaption></figure></div>
 <div class="toc"><a href="#bg">项目背景</a><a href="#pain">痛点拆解与校验</a><a href="#priority">需求与优先级</a><a href="#solution">方案产出</a><a href="#ship">开发上线</a><a href="#eval">评测</a><a href="#result">结果与迭代</a><a href="#stack">技术</a></div>
@@ -107,18 +115,7 @@
 <p>Next.js 16、React 19、TypeScript、Tailwind CSS 4、zod；Anthropic SDK（结构化输出、strict 工具、手写 agent loop、提示词缓存）；libsql / Turso；Whisper 兼容语音接口；frankfurter 汇率；Vercel 部署。借助 Claude Code 独立完成产品与全栈开发。</p>
 <p><a class="back" href="../index.html#projects">← 返回作品集</a></p>
 </main>
-<footer class="wrap">© 2026 高凯堃</footer>
-<script>
-  document.querySelectorAll('.demo-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var frame = btn.parentElement;
-      var iframe = document.createElement('iframe');
-      iframe.src = btn.dataset.src;
-      iframe.title = btn.dataset.title || '在线演示';
-      frame.innerHTML = '';
-      frame.appendChild(iframe);
-    });
-  });
-</script>
+<footer class="wrap">© 2026 高凯堃 <a class="top fx" href="#top">回到顶部 ↑</a></footer>
+<script src="../app.js?v=6.0" defer></script>
 </body>
 </html>
