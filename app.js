@@ -1,6 +1,24 @@
 /* Portfolio v6: motion and small interactions.
    Everything here is an enhancement: with this file missing the page still reads the same. */
-(function () {
+(function (main) {
+  'use strict';
+
+  /* All of it measures the page or reads its colours, so none of it may run before the stylesheet is in.
+     Every browser holds a plain script at the end of the page back for the stylesheet. Safari does not do
+     that for a deferred one: when this file arrived first, the flow field found no colours to draw with
+     and covered the top of the page in black. The pages now load this file plain, and this check keeps
+     it safe however it is loaded. */
+  var d = document, w = window, started = false;
+  var sheet = d.querySelector('link[rel="stylesheet"][href*="styles.css"]');
+  function start() {
+    if (started || !w.getComputedStyle(d.documentElement).getPropertyValue('--paper').trim()) return;
+    started = true;
+    main();
+  }
+  if (sheet && !sheet.sheet) sheet.addEventListener('load', start);
+  else start();
+  w.addEventListener('load', start);
+})(function () {
   'use strict';
 
   var d = document, w = window, root = d.documentElement;
@@ -29,11 +47,7 @@
           Without WebGL the CSS gradient under it stays as it is. ---- */
   var VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FRAG = [
-    '#ifdef GL_FRAGMENT_PRECISION_HIGH',
     'precision highp float;',
-    '#else',
-    'precision mediump float;',
-    '#endif',
     'uniform vec2 uRes;uniform float uTime;uniform vec2 uPtr;',
     'uniform vec3 uLo;uniform vec3 uHi;',
     /* 2D simplex noise: Ian McEwan and Stefan Gustavson, Ashima Arts (MIT licence) */
@@ -79,8 +93,12 @@
   function aura(el) {
     var canvas = el.querySelector('canvas'), gl = null;
     if (!canvas) { canvas = d.createElement('canvas'); el.appendChild(canvas); }
-    try { gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch (e) {}
+    /* alpha stays on, so a buffer that has not been drawn to is see-through and not black */
+    try { gl = canvas.getContext('webgl', { antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch (e) {}
     if (!gl) return;
+    /* the noise needs full float precision; a device without it keeps the gradient */
+    var precise = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
+    if (!precise || !precise.precision) return;
 
     function compile(type, src) {
       var s = gl.createShader(type);
@@ -102,14 +120,28 @@
     ['uRes', 'uTime', 'uPtr', 'uLo', 'uHi'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 
     var time = 20 + Math.random() * 40, last = 0, raf = 0, seen = true, dead = false;
-    var ptr = [.5, .5], aim = [.5, .5];
+    var ptr = [.5, .5], aim = [.5, .5], lo = null, hi = null;
 
+    /* both colours or neither: with one missing the shader would mix towards black */
     function palette() {
-      var cs = w.getComputedStyle(el);
-      [['uLo', '--satin-lo'], ['uHi', '--satin-hi']].forEach(function (m) {
-        var c = rgb(cs.getPropertyValue(m[1]));
-        if (c) gl.uniform3f(U[m[0]], c[0], c[1], c[2]);
-      });
+      var cs = w.getComputedStyle(el), a = rgb(cs.getPropertyValue('--satin-lo')), b = rgb(cs.getPropertyValue('--satin-hi'));
+      if (!a || !b) return false;
+      lo = a; hi = b;
+      gl.uniform3f(U.uLo, a[0], a[1], a[2]);
+      gl.uniform3f(U.uHi, b[0], b[1], b[2]);
+      return true;
+    }
+    /* The name and the first lines of the page sit on this field, so it is shown only after a frame
+       has come out in the colours it was given. Anything else, whatever the cause, keeps the gradient. */
+    function sound() {
+      var bw = gl.drawingBufferWidth, px = new Uint8Array(bw * 4), min = [], max = [], i, k;
+      for (k = 0; k < 3; k++) { min[k] = Math.min(lo[k], hi[k]) * 255 - 10; max[k] = Math.max(lo[k], hi[k]) * 255 + 10; }
+      gl.readPixels(0, gl.drawingBufferHeight >> 1, bw, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);   // one row across the middle
+      for (i = 0; i < px.length; i += 4) {
+        if (px[i + 3] < 250) return false;
+        for (k = 0; k < 3; k++) if (px[i + k] < min[k] || px[i + k] > max[k]) return false;
+      }
+      return true;
     }
     function size() {
       var r = el.getBoundingClientRect(), k = Math.min(1, 560 / Math.max(r.width, 1));
@@ -138,12 +170,18 @@
       raf = w.requestAnimationFrame(tick);
     }
 
-    palette(); size(); draw();
+    if (!palette()) return;
+    size(); draw();
+    if (!sound()) return;
     el.classList.add('on');
     play();
 
+    /* back in view: carry on, or with motion off put the one still frame back in case the browser dropped it */
+    function wake() { play(); if (!raf && !dead && !d.hidden) draw(); }
+
     if (hasIO) new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; play(); }).observe(el);
-    d.addEventListener('visibilitychange', play);
+    d.addEventListener('visibilitychange', wake);
+    w.addEventListener('pageshow', wake);
     if ('ResizeObserver' in w) new ResizeObserver(function () { if (dead) return; size(); if (!raf) draw(); }).observe(el);
     else w.addEventListener('resize', function () { if (dead) return; size(); if (!raf) draw(); });
     onChange(w.matchMedia('(prefers-color-scheme: dark)'), function () { if (dead) return; palette(); if (!raf) draw(); });
@@ -335,4 +373,4 @@
       img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     });
   })();
-})();
+});
